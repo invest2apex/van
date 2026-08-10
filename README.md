@@ -32,10 +32,10 @@ Körkort: B taget före 1996 → räcker för över 3,5 ton, ingen C1 krävs.
 |---|---|---|
 | [`docs/struktur/strukturkarta.html`](docs/struktur/strukturkarta.html) | C | Bärande struktur, höjdnivåer, sidor, tak, golv, hjulhus, regler ur Fiats påbyggarmanual, mätprotokoll |
 | [`docs/el/elschema-eu.html`](docs/el/elschema-eu.html) | A | Elsystem 230V/50Hz, Victron, 300 Ah, EU-kabelfärger |
-| [`docs/ekonomi/bygglista.html`](docs/ekonomi/bygglista.html) | A | 107 poster i 15 block, Standard/Premium-växling |
-| [`docs/ekonomi/totalkostnad.html`](docs/ekonomi/totalkostnad.html) | A | Fem scenarier, bil + bygge |
+| [`docs/ekonomi/bygglista.html`](docs/ekonomi/bygglista.html) | B | 108 poster i 15 block, Standard/Premium-växling |
+| [`docs/ekonomi/totalkostnad.html`](docs/ekonomi/totalkostnad.html) | B | Fem scenarier, bil + bygge |
 | [`docs/ekonomi/lastfordelning.html`](docs/ekonomi/lastfordelning.html) | A | **Komponentregister** — vikt, mått och läge per komponent + interaktiv axeltrycksberäkning |
-| [`docs/ekonomi/viktbudget.html`](docs/ekonomi/viktbudget.html) | A | Komponentvikter mot chassits maxlast (översikt) |
+| [`docs/ekonomi/viktbudget.html`](docs/ekonomi/viktbudget.html) | B | Komponentvikter mot chassits maxlast (översikt) — vikterna synkade mot komponentregistret |
 | [`docs/ekonomi/elsystem-priser.html`](docs/ekonomi/elsystem-priser.html) | A | Marknadspriser på elkomponenter, var man köper |
 | [`docs/ekonomi/storkomponenter-priser.html`](docs/ekonomi/storkomponenter-priser.html) | A | Marknadspriser: kyl/frys, snurrstolar, luckor, våtrum, värme, gasol |
 
