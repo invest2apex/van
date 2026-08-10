@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ducato L3H3 — planlösning</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--steel:#5f7a8a;--teal:#3f8f78;--warm:#c98a2b;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.5;padding:0 0 60px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:24px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(24px,5vw,36px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:660px}
+  .board{background:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 10px 34px rgba(27,35,45,.2)}
+  .board .cap{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:6px}
+  .board .cap span{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#8fa0ab}
+  .board .cap b{font-family:"Barlow Semi Condensed",sans-serif;color:var(--amber);letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+  svg{display:block;width:100%;height:auto;background:#f7f5f0}
+  .legend{display:flex;flex-wrap:wrap;gap:12px 22px;padding:15px 18px 17px;border-top:1px solid rgba(255,255,255,.1)}
+  .legend div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#c6cdd4}
+  .sw{width:16px;height:16px;border-radius:4px;flex:none}
+  .notes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+  @media(min-width:640px){.notes{grid-template-columns:1fr 1fr}}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:13px 15px;border-left:3px solid var(--steel);font-size:13.5px}
+  .note.amber{border-left-color:var(--amber)}
+  .note.teal{border-left-color:var(--teal)}
+  .note h4{font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+  .note p{color:#3d454c}
+  .foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}.board{box-shadow:none;border:1px solid #999}.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Fiat Ducato L3H3 · komplett planlösning</div>
+  <h1>Planlösning — vy uppifrån</h1>
+  <div class="sub">Kök runt skjutdörren, våtrum mitt emot, tvärsäng över garage och arbetsplats fram. Mått i mm.</div>
+</div></header>
+
+<div class="wrap">
+<div class="board">
+  <div class="cap"><span>Planvy · skala ~1:24</span><b>Fram vänster · bak höger</b></div>
+
+  <svg viewBox="0 0 1240 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planlösning av Ducato L3H3">
+    <defs>
+      <filter id="sh" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#1b232d" flood-opacity="0.16"/></filter>
+      <pattern id="grid" width="24.05" height="24.05" patternUnits="userSpaceOnUse"><path d="M24.05 0 L0 0 0 24.05" fill="none" stroke="#e4ded1" stroke-width="1"/></pattern>
+      <marker id="mA" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,1 L8,7 z" fill="#5f7a8a"/></marker>
+      <marker id="mB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M8,4 L0,1 L0,7 z" fill="#5f7a8a"/></marker>
+    </defs>
+
+    <!-- ===== VAN BODY ===== -->
+    <path d="M44 210 Q44 150 120 150 L1140 150 Q1176 150 1176 186 L1176 562 Q1176 598 1140 598 L120 598 Q44 598 44 538 Z"
+          fill="#ffffff" stroke="#1b232d" stroke-width="3" filter="url(#sh)"/>
+    <!-- interior grid -->
+    <clipPath id="int"><rect x="250" y="160" width="890" height="428" rx="6"/></clipPath>
+    <rect x="250" y="160" width="890" height="428" fill="url(#grid)" clip-path="url(#int)"/>
+
+    <!-- ===== ZONE FILLS ===== -->
+    <!-- front lounge / workspace -->
+    <rect x="250" y="160" width="212" height="428" fill="#e7edf1" clip-path="url(#int)"/>
+    <!-- bathroom (top) -->
+    <rect x="462" y="160" width="200" height="168" rx="5" fill="#e2eeea"/>
+    <!-- kitchen (bottom) -->
+    <rect x="386" y="446" width="370" height="142" fill="#f7ecd9" clip-path="url(#int)"/>
+    <!-- bed zone -->
+    <rect x="756" y="160" width="384" height="428" fill="#edefe9" clip-path="url(#int)"/>
+
+    <!-- ===== CAB + SWIVEL SEATS ===== -->
+    <text x="150" y="378" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" transform="rotate(-90 150 378)" fill="#93a0aa">HYTT</text>
+    <g stroke="#7b8b98" stroke-width="1.8" fill="#fff">
+      <rect x="150" y="212" width="60" height="56" rx="11"/>
+      <rect x="150" y="480" width="60" height="56" rx="11"/>
+    </g>
+    <!-- swivel arrows -->
+    <path d="M210 240 a34 34 0 0 1 34 34" fill="none" stroke="#5f7a8a" stroke-width="1.6" marker-end="url(#mA)"/>
+    <path d="M210 508 a34 34 0 0 0 34 -34" fill="none" stroke="#5f7a8a" stroke-width="1.6" marker-end="url(#mA)"/>
+    <text x="180" y="245" fill="#6f7f8b" font-family="Inter" font-size="9" text-anchor="middle">förare</text>
+    <text x="180" y="513" fill="#6f7f8b" font-family="Inter" font-size="9" text-anchor="middle">pass.</text>
+
+    <!-- ===== WORKSPACE ===== -->
+    <rect x="258" y="330" width="150" height="52" rx="5" fill="#fff" stroke="#5f7a8a" stroke-width="1.6"/>
+    <rect x="272" y="340" width="40" height="24" rx="2" fill="#2b3641"/>
+    <rect x="318" y="340" width="40" height="24" rx="2" fill="#2b3641"/>
+    <text x="333" y="376" fill="#4d5b64" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing=".5">ARBETSPLATS</text>
+    <text x="360" y="200" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" letter-spacing="1">LOUNGE / KONTOR</text>
+    <text x="360" y="216" fill="#8996a0" font-family="Inter" font-size="9.5" text-anchor="middle">Lagun-bord mellan snurrsätena</text>
+
+    <!-- ===== BATHROOM (top wall) ===== -->
+    <rect x="462" y="160" width="200" height="168" rx="5" fill="none" stroke="#3f8f78" stroke-width="2"/>
+    <text x="562" y="182" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1">VÅTRUM</text>
+    <!-- toilet -->
+    <g stroke="#3f8f78" stroke-width="1.8" fill="#fff">
+      <rect x="480" y="230" width="52" height="60" rx="9"/>
+      <ellipse cx="506" cy="252" rx="18" ry="14"/>
+    </g>
+    <text x="506" y="306" fill="#4a8776" font-family="Inter" font-size="9" text-anchor="middle">WC</text>
+    <!-- basin on sliding wall -->
+    <rect x="600" y="196" width="46" height="30" rx="5" fill="#fff" stroke="#3f8f78" stroke-width="1.6"/>
+    <ellipse cx="623" cy="211" rx="13" ry="8" fill="none" stroke="#3f8f78" stroke-width="1.4"/>
+    <!-- sliding wall track -->
+    <line x1="600" y1="248" x2="656" y2="248" stroke="#e8951c" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="M656 248 l-8 -4 m8 4 l-8 4" stroke="#e8951c" stroke-width="2" fill="none"/>
+    <text x="628" y="266" fill="#a5620b" font-family="Inter" font-size="8.5" text-anchor="middle">skjutvägg → dusch</text>
+
+    <!-- ===== KITCHEN (bottom wall) ===== -->
+    <text x="470" y="470" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="13" font-weight="700" letter-spacing="1">KÖK</text>
+    <!-- fridge tower -->
+    <rect x="260" y="450" width="120" height="134" rx="4" fill="#fff" stroke="#c98a2b" stroke-width="1.8"/>
+    <line x1="260" y1="500" x2="380" y2="500" stroke="#e0c193" stroke-width="1.4"/>
+    <text x="320" y="478" fill="#a5741f" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">KYL</text>
+    <text x="320" y="492" fill="#a5741f" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">/FRYS</text>
+    <text x="320" y="516" fill="#b58a4a" font-family="Inter" font-size="8" text-anchor="middle">torn 525 mm</text>
+    <!-- worktop over door -->
+    <rect x="386" y="450" width="370" height="30" rx="3" fill="#efe0c6" stroke="#c98a2b" stroke-width="1.5"/>
+    <!-- sink -->
+    <circle cx="430" cy="465" r="11" fill="#fff" stroke="#c98a2b" stroke-width="1.6"/>
+    <circle cx="430" cy="465" r="3" fill="#c98a2b"/>
+    <!-- hob -->
+    <circle cx="600" cy="465" r="9" fill="none" stroke="#c98a2b" stroke-width="1.6"/>
+    <circle cx="628" cy="465" r="9" fill="none" stroke="#c98a2b" stroke-width="1.6"/>
+    <text x="614" y="443" fill="#a5741f" font-family="Inter" font-size="8.5" text-anchor="middle">häll</text>
+    <!-- flip-up seam -->
+    <line x1="470" y1="450" x2="470" y2="480" stroke="#c98a2b" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <path d="M486 456 a14 10 0 0 1 14 -4" fill="none" stroke="#a5620b" stroke-width="1.3" marker-end="url(#mA)"/>
+    <text x="545" y="500" fill="#a5620b" font-family="Inter" font-size="9" text-anchor="middle" font-style="italic">bänkflik fälls upp vid dörren</text>
+
+    <!-- ===== SLIDING DOOR (bottom wall) ===== -->
+    <rect x="470" y="590" width="290" height="10" fill="#f7f5f0"/>
+    <line x1="470" y1="595" x2="620" y2="595" stroke="#e8951c" stroke-width="4"/>
+    <path d="M620 595 l-10 -5 m10 5 l-10 5" stroke="#e8951c" stroke-width="2.5" fill="none"/>
+    <text x="615" y="588" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle" letter-spacing=".5">SKJUTDÖRR 1 250</text>
+
+    <!-- ===== BED + GARAGE ===== -->
+    <rect x="762" y="166" width="372" height="416" rx="6" fill="#fbfbf9" stroke="#8a94814d" stroke-width="1.5"/>
+    <rect x="762" y="166" width="372" height="416" rx="6" fill="none" stroke="#a7b09c" stroke-width="1.6"/>
+    <!-- pillows -->
+    <rect x="778" y="182" width="150" height="66" rx="9" fill="#eef1ee" stroke="#b7bfb0" stroke-width="1.4"/>
+    <rect x="946" y="182" width="150" height="66" rx="9" fill="#eef1ee" stroke="#b7bfb0" stroke-width="1.4"/>
+    <text x="948" y="300" fill="#5c6b5a" font-family="Barlow Semi Condensed" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1">TVÄRSÄNG</text>
+    <text x="948" y="322" fill="#79876f" font-family="Inter" font-size="11" text-anchor="middle">1 950 (m. flare) × 1 600</text>
+    <!-- garage dashed -->
+    <rect x="784" y="360" width="328" height="200" rx="5" fill="none" stroke="#5f7a8a" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="948" y="452" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" letter-spacing="1.5">GARAGE UNDER</text>
+    <text x="948" y="472" fill="#78838d" font-family="Inter" font-size="10" text-anchor="middle">2 cyklar · el · panna · tankar</text>
+    <!-- flare bump -->
+    <path d="M778 166 q-14 33 0 66" fill="#e2eeea" stroke="#2f6fb0" stroke-width="2"/>
+    <text x="812" y="146" fill="#2f6fb0" font-family="Inter" font-size="9" text-anchor="middle">flare</text>
+
+    <!-- ===== ROOF HATCHES ===== -->
+    <rect x="330" y="250" width="46" height="46" rx="4" fill="none" stroke="#e8951c" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="353" y="277" fill="#c78a2b" font-family="Barlow Semi Condensed" font-size="8.5" text-anchor="middle">HEKI</text>
+    <rect x="520" y="500" width="46" height="46" rx="4" fill="none" stroke="#e8951c" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="543" y="521" fill="#c78a2b" font-family="Barlow Semi Condensed" font-size="8" text-anchor="middle">MAXX</text>
+    <text x="543" y="531" fill="#c78a2b" font-family="Barlow Semi Condensed" font-size="8" text-anchor="middle">FAN</text>
+
+    <!-- ===== DIMENSIONS ===== -->
+    <line x1="250" y1="638" x2="1140" y2="638" stroke="#5f7a8a" stroke-width="1.2" marker-start="url(#mB)" marker-end="url(#mA)"/>
+    <text x="695" y="655" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle">3 705 — lastlängd</text>
+    <line x1="756" y1="628" x2="1140" y2="628" stroke="#a7b09c" stroke-width="1.1" marker-start="url(#mB)" marker-end="url(#mA)"/>
+    <text x="948" y="622" fill="#7d8a70" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">1 600 säng</text>
+    <line x1="1200" y1="160" x2="1200" y2="588" stroke="#5f7a8a" stroke-width="1.2" marker-start="url(#mB)" marker-end="url(#mA)"/>
+    <text x="1216" y="374" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" transform="rotate(90 1216 374)">1 780 bred</text>
+  </svg>
+
+  <div class="legend">
+    <div><span class="sw" style="background:#e7edf1;border:1px solid #c3ced6"></span> Lounge / arbetsplats</div>
+    <div><span class="sw" style="background:#e2eeea;border:1px solid #a9d3c7"></span> Våtrum (skjutvägg)</div>
+    <div><span class="sw" style="background:#f7ecd9;border:1px solid #e2c795"></span> Kök</div>
+    <div><span class="sw" style="background:#edefe9;border:1px solid #b7bfb0"></span> Säng + garage</div>
+    <div><span class="sw" style="background:#e8951c"></span> Dörr / skjutvägg</div>
+  </div>
+</div>
+
+<div class="notes">
+  <div class="note amber">
+    <h4>Köket runt skjutdörren</h4>
+    <p>Kyl/frys-tornet och diskhon står <b>före</b> dörren, hällen på en bänkflik <b>över</b> öppningen som fälls upp när du kliver in. Ovanför bänken är väggen fri hela vägen — du får sammanhängande arbetsyta trots dörren.</p>
+  </div>
+  <div class="note teal">
+    <h4>Våtrum mitt emot</h4>
+    <p>På vänster vägg — en hel, obruten sträcka utan dörr, vilket skjutväggen behöver för att glida fritt. Handfatet sitter på väggen som skjuts över och sluter duschen; toaletten mittemot.</p>
+  </div>
+  <div class="note">
+    <h4>Sovdel &amp; garage bak</h4>
+    <p>Tvärsäng med en flare i förarsidans plåt som ger ~1 950 mm liggyta. Under sträcker sig garaget hela bredden — cyklar, elpanel, panna och tankar.</p>
+  </div>
+  <div class="note">
+    <h4>Fram: lounge &amp; kontor</h4>
+    <p>Snurrsätena vänds in i boytan med Lagun-bordet emellan. Arbetsplatsen mot fronten med skärmarna — hela främre delen blir vardagsrum på dagen, kontor när du tradar.</p>
+  </div>
+</div>
+
+<div class="foot">Skalenlig principskiss för planering. Skjutdörrens exakta läge och alla mått måste verifieras mot fordonet före bygge. L4 (365 mm längre) ger mer luft mellan kök, dörr och säng.</div>
+</div>
+</body>
+</html>

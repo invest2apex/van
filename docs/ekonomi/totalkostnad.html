@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total projektkostnad — bil + bygge</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--red:#c8372d;--green:#3f8f6b;--blue:#2f6fb0;}
+  *{box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.5;padding:0 0 70px;margin:0}
+  .wrap{max-width:940px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:26px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(24px,5vw,36px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:660px}
+
+  .hero{background:var(--ink);border-radius:14px;padding:22px 24px;margin-bottom:10px;color:#eef1ee}
+  .hero .flag{display:inline-block;background:var(--amber);color:#1b232d;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+  .hero .row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .hero .row:last-child{border-bottom:none}
+  .hero .row.total{border-top:2px solid var(--amber);margin-top:6px;padding-top:14px}
+  .hero .lbl{font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;color:#c6cdd4}
+  .hero .val{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:18px}
+  .hero .row.total .val{font-size:32px;color:var(--amber)}
+  .hero .row.total .lbl{font-size:15px;color:#fff}
+
+  .compare{background:var(--card);border:2px solid var(--green);border-radius:12px;padding:16px 20px;margin-bottom:20px}
+  .compare .lbl{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .compare .big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:34px;color:var(--green);line-height:1;margin:4px 0}
+  .compare p{font-size:13.5px;color:#3d454c}
+
+  .scen{display:grid;grid-template-columns:1fr;gap:12px;margin-top:4px}
+  @media(min-width:680px){.scen{grid-template-columns:1fr 1fr}}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 18px;position:relative}
+  .scard.pick{border:2px solid var(--amber);box-shadow:0 6px 22px rgba(232,149,28,.15)}
+  .scard .tagline{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .scard h3{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:18px;color:var(--ink);margin:2px 0 10px}
+  .scard .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #f0f1ee}
+  .scard .row:last-child{border-bottom:none}
+  .scard .amt{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:27px;color:var(--ink);line-height:1;margin-top:10px}
+  .scard.pick .amt{color:#a5620b}
+  .pickflag{position:absolute;top:-11px;right:12px;background:var(--amber);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:20px}
+
+  h2.sec{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:21px;color:var(--ink);margin:28px 0 12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  th{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 14px;background:#f5f6f3;border-bottom:1px solid var(--line);color:var(--muted)}
+  th.n,td.n{text-align:right}
+  td{padding:9px 14px;border-bottom:1px solid #f0f1ee}
+  tr:last-child td{border-bottom:none}
+  tr.grp td{background:#f5f6f3;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;color:var(--ink);font-size:13px}
+  tr.tot td{background:var(--ink);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:15px}
+  td.n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap}
+  .diy{color:#245c42;font-weight:600}
+  .pro{color:#a5620b;font-weight:600}
+
+  .note{background:#fbe9cd;border:1px solid #f0d5a6;border-radius:10px;padding:13px 16px;margin-top:14px;font-size:13.5px;color:#7a4f0d}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .note.warn{background:#fbe4e1;border-color:#e6b5ae;color:#8e241c}
+  .note.good{background:#e0efe7;border-color:#bfe0cd;color:#245c42}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}.hero,.compare,.scard,table,.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Totalkalkyl · bil + bygge</div>
+  <h1>Vad kostar hela projektet?</h1>
+  <div class="sub">Ducato L4H3 Maxi (lagerskåp, Kögler) + självbygge där du och en elektrikerkompis gör det mesta, proffs bara på värme och gasol.</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="hero">
+  <span class="flag">Grundarbetsplan</span>
+  <div class="row"><span class="lbl">Fordon, landat i Sverige, klart att börja bygga</span><span class="val">≈ 500 000 kr</span></div>
+  <div class="row"><span class="lbl">Uppviktning till 4 250 kg (papper + besiktning — redan Maxi-chassi)</span><span class="val">≈ 1 000–3 000 kr</span></div>
+  <div class="row"><span class="lbl">Bygge — material (standard)</span><span class="val">≈ 245 700 kr</span></div>
+  <div class="row"><span class="lbl">Proffsarbete — bara värme (hydronisk diesel) + gasol</span><span class="val">≈ 29 500 kr</span></div>
+  <div class="row"><span class="lbl">Resten av arbetet — du + elektrikerkompis</span><span class="val">"gratis" (din tid)</span></div>
+  <div class="row total"><span class="lbl">TOTALT — grundarbetsplan</span><span class="val">≈ 777 000 kr</span></div>
+</div>
+
+<div class="compare">
+  <div class="lbl">Uppskattad besparing mot en jämförbar färdig husbil</div>
+  <div class="big">≈ 300 000 kr</div>
+  <p>En ny/nyskick husbil med motsvarande spec — Maxi-chassi, litium + 3000W växelriktare, vätskeburen dieselvärme, off-grid-kapacitet — hamnar ofta i häradet <b>1,0–1,3 miljoner kr</b>. Det är din egen uppskattning; värt att stämma av mot 2–3 konkreta annonser (t.ex. Malibu, Bürstner, Dethleffs i motsvarande utförande) för att bekräfta bredden i intervallet.</p>
+</div>
+
+<h2 class="sec">Fem scenarier — helhetskostnad</h2>
+<div class="scen">
+  <div class="scard pick">
+    <span class="pickflag">Grundarbetsplan</span>
+    <div class="tagline">Du + elektrikerkompis, proffs bara värme/gasol</div>
+    <h3>Bil + Maximalt egenbygge</h3>
+    <div class="row"><span>Bil landad + uppvikt</span><span>≈ 502 000 kr</span></div>
+    <div class="row"><span>Bygge (material + värme/gasol-arbete)</span><span>≈ 275 200 kr</span></div>
+    <div class="amt">≈ 777 000 kr</div>
+  </div>
+  <div class="scard">
+    <div class="tagline">Allt själv, ingen inköpt arbetstid alls</div>
+    <h3>Bil + Helt DIY</h3>
+    <div class="row"><span>Bil landad + uppvikt</span><span>≈ 502 000 kr</span></div>
+    <div class="row"><span>Bygge (bara material — risk vid värme/gasol)</span><span>≈ 245 700 kr</span></div>
+    <div class="amt">≈ 748 000 kr</div>
+  </div>
+  <div class="scard">
+    <div class="tagline">Riv/isolera själv, resten köpt (ingen elkompis)</div>
+    <h3>Bil + Delvis proffs</h3>
+    <div class="row"><span>Bil landad + uppvikt</span><span>≈ 502 000 kr</span></div>
+    <div class="row"><span>Bygge (material + delvis arbete)</span><span>≈ 418 000 kr</span></div>
+    <div class="amt">≈ 920 000 kr</div>
+  </div>
+  <div class="scard">
+    <div class="tagline">Nyckelfärdigt, grundutförande</div>
+    <h3>Bil + Helt proffs</h3>
+    <div class="row"><span>Bil landad + uppvikt</span><span>≈ 502 000 kr</span></div>
+    <div class="row"><span>Bygge (material + allt arbete)</span><span>≈ 460 000 kr</span></div>
+    <div class="amt">≈ 962 000 kr</div>
+  </div>
+  <div class="scard">
+    <div class="tagline">Grundarbetsplan + premiumkomponenter</div>
+    <h3>Bil + Egenbygge, Premium</h3>
+    <div class="row"><span>Bil landad + uppvikt</span><span>≈ 502 000 kr</span></div>
+    <div class="row"><span>Bygge (premium material + värme/gasol-arbete)</span><span>≈ 335 000 kr</span></div>
+    <div class="amt">≈ 837 000 kr</div>
+  </div>
+</div>
+
+<h2 class="sec">Fordonet — korrigerad kalkyl</h2>
+<table>
+  <tr><th>Post</th><th>Kommentar</th><th class="n">Belopp</th></tr>
+  <tr class="grp"><td colspan="2">Fiat Ducato L4H3 Maxi — fordonsnummer 9260466 (Kögler, Hessen)</td><td class="n"></td></tr>
+  <tr><td>Nettopris</td><td>35 664 € · enkelt passagerarsäte · 180 hk AT8 · Traktion+ · 90L tank</td><td class="n">≈ 392 000 kr</td></tr>
+  <tr><td>Svensk moms 25%</td><td>lagerbil = "nytt transportmedel" — 6-månadersregeln gäller ej</td><td class="n">≈ 98 000 kr</td></tr>
+  <tr><td>Hemkörning</td><td>exportskylt, diesel, ev. färja/övernattning — kör själv</td><td class="n">≈ 5 000–8 000 kr</td></tr>
+  <tr><td>Ursprungskontroll + registreringsbesiktning</td><td></td><td class="n">≈ 3 000 kr</td></tr>
+  <tr class="tot"><td colspan="2">Landat, klart att börja bygga</td><td class="n">≈ 500 000 kr</td></tr>
+  <tr><td>Uppviktning till 4 250 kg</td><td class="diy">RÄTTAT — Maxi-chassit är redan byggt för 4 250 kg. Behöver bara CoC-intyg + ny typskylt + besiktningsavgift (Opus/Dekra tung bil ≈ 480–860 kr).</td><td class="n">≈ 1 000–3 000 kr</td></tr>
+  <tr class="tot"><td colspan="2">FORDON TOTALT</td><td class="n">≈ 502 000 kr</td></tr>
+</table>
+<div class="note warn">
+  <b>Fråga Kögler:</b> följer CoC-dokumentation för 4 250 kg redan med bilen, eller måste den beställas separat från Fiat? Det avgör om det blir 1 000 eller några tusen kronor extra.
+</div>
+
+<h2 class="sec">Bygget — vad du/kompis gör själva kontra vad som köps in</h2>
+<table>
+  <tr><th>Block</th><th>Vem gör det</th><th class="n">Material</th><th class="n">Arbete</th></tr>
+  <tr><td>0. Rivning</td><td class="diy">Du</td><td class="n">≈ 1 100 kr</td><td class="n">—</td></tr>
+  <tr><td>1. Isolering</td><td class="diy">Du</td><td class="n">≈ 7 400 kr</td><td class="n">—</td></tr>
+  <tr><td>2. Takluckor & fönster</td><td class="diy">Du</td><td class="n">≈ 11 800 kr</td><td class="n">—</td></tr>
+  <tr><td>3. Elsystem (230V EU, 300 Ah Skanbatt HEAT)</td><td class="diy">Du + elektrikerkompis</td><td class="n">≈ 65 100 kr</td><td class="n">—</td></tr>
+  <tr><td>4. Vatten</td><td class="diy">Du</td><td class="n">≈ 5 100 kr</td><td class="n">—</td></tr>
+  <tr><td>5. Värme — vätskeburen</td><td class="pro">Proffs</td><td class="n">≈ 44 000 kr</td><td class="n pro">≈ 24 000 kr</td></tr>
+  <tr><td>6. Kök</td><td class="diy">Du</td><td class="n">≈ 17 700 kr</td><td class="n">—</td></tr>
+  <tr><td>7. Vario-våtrum (skjutvägg)</td><td class="diy">Du</td><td class="n">≈ 21 400 kr</td><td class="n">—</td></tr>
+  <tr><td>8. Säng & garage</td><td class="diy">Du</td><td class="n">≈ 10 800 kr</td><td class="n">—</td></tr>
+  <tr><td>9. Hundsäkring</td><td class="diy">Du</td><td class="n">≈ 2 900 kr</td><td class="n">—</td></tr>
+  <tr><td>10. Möbler & inredning</td><td class="diy">Du</td><td class="n">≈ 17 100 kr</td><td class="n">—</td></tr>
+  <tr><td>11. Gas & säkerhet</td><td class="pro">Proffs (certifiering)</td><td class="n">≈ 9 700 kr</td><td class="n pro">≈ 5 500 kr</td></tr>
+  <tr><td>12. Vinteranpassning</td><td class="diy">Du</td><td class="n">≈ 16 600 kr</td><td class="n">—</td></tr>
+  <tr><td>13. Genomföringar & luckor</td><td class="diy">Du</td><td class="n">≈ 9 700 kr</td><td class="n">—</td></tr>
+  <tr><td>T. Verktyg & förbruk</td><td class="diy">Du</td><td class="n">≈ 6 400 kr</td><td class="n">—</td></tr>
+  <tr class="tot"><td colspan="2">BYGGE TOTALT (material + köpt arbete)</td><td class="n">≈ 245 700 kr</td><td class="n">≈ 29 500 kr</td></tr>
+</table>
+
+<div class="note good">
+  <b>Varför bara värme och gasol förblir proffs:</b> DC-sidan (batteri, MultiPlus 12V-del, MPPT, Orion, säkringspanel, kablage) kräver ingen certifiering i Sverige — det är i praktiken bilel, och er kompis kan handleda medan du gör grovjobbet. 230V-delen (jordfelsbrytare, AC-central) vill ni ändå ha en behörig elektriker på för försäkringens skull — och det är precis vad han är. <b>Värme och gasol är annorlunda:</b> avgas/bränsle inomhus och gasolläcka är direkt livsfarliga vid fel, och kräver certifierat intyg för besiktningen. Där finns ingen genväg via en elektrikerkompis.
+</div>
+
+<div class="note">
+  <b>Din tid är "gratis" men inte oändlig.</b> ~250–300 timmar över block 0–4 och 6–13 är en betydande del av en fritid, även utan att räkna kronor. Sätt ett realistiskt tidsschema (kvällar/helger vs. sammanhängande semester) så besparingen inte tar 18 månader att realisera.
+</div>
+
+<div class="note warn">
+  <b>Öppna frågor:</b> uppvärmd framruta inte bekräftad från Kögler. Moms- och registreringsklass bör bekräftas med Skatteverket respektive Transportstyrelsen. Kolla att kompisen faktiskt kan/får skriva under installationskontrollen för 230V-delen inför besiktningen — vissa försäkringsbolag vill se ett specifikt intyg, inte bara att personen är behörig.
+</div>
+
+<div class="foot">Riktvärden för planering, augusti 2026. Fordonspriser i EUR/kr fluktuerar med valutakurs. Jämförelsen mot färdig husbil är en uppskattning — verifiera mot konkreta annonser. Bekräfta moms med Skatteverket och körkort/registreringsklass med Transportstyrelsen innan köp.</div>
+</div>
+</body>
+</html>

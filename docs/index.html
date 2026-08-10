@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Van — Ducato L4H3 Maxi</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--red:#c8372d;--green:#3f8f6b;}
+  *{box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.55;margin:0;padding:0 0 70px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  header{background:var(--ink);color:#eef1ee;padding:34px 0 26px;border-bottom:3px solid var(--amber);margin-bottom:24px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(28px,7vw,44px);margin:5px 0 10px;line-height:1.02}
+  .sub{font-size:14.5px;color:#9fb0bc;max-width:600px}
+  .specs{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:18px}
+  .spec{flex:1 1 120px;padding:11px 14px 8px 0;border-right:1px solid rgba(255,255,255,.1)}
+  .spec:last-child{border-right:none}
+  .spec .k{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ab}
+  .spec .v{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:16px;color:#eef1ee}
+
+  h2{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:20px;color:var(--ink);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:11px;height:11px;border-radius:3px;background:var(--amber);flex:none}
+
+  a.doc{display:block;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px;margin-bottom:10px;text-decoration:none;color:inherit;transition:.15s;border-left:4px solid var(--green)}
+  a.doc:hover{border-color:var(--ink);border-left-color:var(--green);transform:translateX(2px)}
+  a.doc .t{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  a.doc .rev{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--green);border-radius:20px;padding:1px 8px}
+  a.doc .d{font-size:13.5px;color:var(--muted);margin-top:4px}
+  a.doc.arch{border-left-color:#b0b6ac;opacity:.75}
+  a.doc.arch .rev{background:#b0b6ac}
+
+  .note{border-radius:10px;padding:14px 17px;margin:16px 0;font-size:13.5px}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .note.warn{background:#fbe4e1;border:1px solid #e6b5ae;color:#8e241c}
+  .note.good{background:#e0efe7;border:1px solid #bfe0cd;color:#245c42}
+  .note.amber{background:#fbe9cd;border:1px solid #f0d5a6;color:#7a4f0d}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  th{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 14px;background:#f5f6f3;border-bottom:1px solid var(--line);color:var(--muted)}
+  th.n,td.n{text-align:right}
+  td{padding:9px 14px;border-bottom:1px solid #f0f1ee}
+  tr:last-child td{border-bottom:none}
+  tr.hl td{background:#fdf6ec;font-weight:600}
+  td.n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap}
+
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Självbygge husbil</div>
+  <h1>Project Van</h1>
+  <div class="sub">Fiat Ducato L4H3 Maxi — ritningar, bygglista, elsystem och kalkyl.</div>
+  <div class="specs">
+    <div class="spec"><div class="k">Modell</div><div class="v">L4H3 Maxi</div></div>
+    <div class="spec"><div class="k">Motor</div><div class="v">2.2 MJ3 · 180 hk</div></div>
+    <div class="spec"><div class="k">Låda</div><div class="v">Aisin AT8</div></div>
+    <div class="spec"><div class="k">Totalvikt</div><div class="v">4 250 kg</div></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<div class="note warn">
+  <b>Innan något kapas:</b> alla mått märkta ARBETSVÄRDE är uppskattningar, inte manualdata. Tolv mått måste tas i bilen först — se mätprotokollet. <b>Flarens urtag (1 295 mm) kan skära genom en stolpe</b> med nuvarande arbetsvärden. Mät innan beställning.
+</div>
+
+<h2><span class="dot"></span>Struktur</h2>
+<a class="doc" href="struktur/strukturkarta.html">
+  <div class="t">Strukturkarta <span class="rev">Rev C</span></div>
+  <div class="d">Bärande struktur, höjdnivåer, vänster och höger sida i skala, tak, golv, hjulhusmått, regler ur Fiats påbyggarmanual och mätprotokoll. Grunddokumentet som alla ritningar bygger på.</div>
+</a>
+
+<h2><span class="dot"></span>El</h2>
+<a class="doc" href="el/elschema-eu.html">
+  <div class="t">Elschema 230V EU <span class="rev">Rev A</span></div>
+  <div class="d">Victron MultiPlus-II 12/3000, 300 Ah LiFePO4, MPPT, Orion-Tr, Class-T, AC-central med jordfelsbrytare. EU-kabelfärger och CEE 16A.</div>
+</a>
+
+<h2><span class="dot"></span>Ekonomi</h2>
+<a class="doc" href="ekonomi/bygglista.html">
+  <div class="t">Bygglista &amp; budget <span class="rev">Rev A</span></div>
+  <div class="d">107 poster i 15 block med riktpriser. Växla mellan Standard och Premium. Bocka av under bygget.</div>
+</a>
+<a class="doc" href="ekonomi/elsystem-priser.html">
+  <div class="t">Elsystem — prisjämförelse <span class="rev">Rev A</span></div>
+  <div class="d">Marknadsgenomgång av elkomponenterna: batteri, Victron-enheter, solceller. Var man köper och vad det kostar i tre nivåer.</div>
+</a>
+<a class="doc" href="ekonomi/storkomponenter-priser.html">
+  <div class="t">Storkomponenter — prisjämförelse <span class="rev">Rev A</span></div>
+  <div class="d">Kyl/frys, snurrstolar, takluckor, våtrum, värme och gasol. Marknadspriser och vad man ska se upp med.</div>
+</a>
+<a class="doc" href="ekonomi/totalkostnad.html">
+  <div class="t">Totalkostnad <span class="rev">Rev A</span></div>
+  <div class="d">Fem scenarier: bil + bygge, från helt DIY till nyckelfärdigt.</div>
+</a>
+<a class="doc" href="ekonomi/lastfordelning.html">
+  <div class="t">Lastfördelning &amp; komponentregister <span class="rev">Rev A</span></div>
+  <div class="d">Varje komponent med vikt, mått och placering. Interaktiv — ändra läge och se axeltrycken räknas om direkt.</div>
+</a>
+<a class="doc" href="ekonomi/viktbudget.html">
+  <div class="t">Viktbudget <span class="rev">Rev A</span></div>
+  <div class="d">Komponentvikter mot chassits maxlast. Vatten är den tyngsta enskilda posten.</div>
+</a>
+
+<h2><span class="dot"></span>Kostnad i korthet</h2>
+<table>
+  <tr><th>Scenario</th><th class="n">Totalt</th></tr>
+  <tr><td>Bil + helt DIY</td><td class="n">≈ 748 000 kr</td></tr>
+  <tr class="hl"><td>Bil + egenbygge — grundarbetsplan</td><td class="n">≈ 777 000 kr</td></tr>
+  <tr><td>Bil + egenbygge, premium</td><td class="n">≈ 837 000 kr</td></tr>
+  <tr><td>Bil + delvis proffs</td><td class="n">≈ 920 000 kr</td></tr>
+  <tr><td>Bil + helt proffs</td><td class="n">≈ 962 000 kr</td></tr>
+</table>
+
+<h2><span class="dot"></span>Arkiv</h2>
+<div class="note amber">
+  Dokumenten nedan är <b>föråldrade</b> och sparas bara för historik. De bygger på gissade mått eller felaktiga förutsättningar. Använd dem inte.
+</div>
+<a class="doc arch" href="_arkiv/planlosning-utkast.html">
+  <div class="t">Planlösning (utkast) <span class="rev">Föråldrad</span></div>
+  <div class="d">Skjutdörren på fel sida. Ritas om efter mätning.</div>
+</a>
+<a class="doc arch" href="_arkiv/byggbar-yta-L3.html">
+  <div class="t">Byggbar yta L3 <span class="rev">Föråldrad</span></div>
+  <div class="d">Ritad för L3 — fordonet är L4.</div>
+</a>
+<a class="doc arch" href="_arkiv/garage-planvy.html">
+  <div class="t">Garage planvy <span class="rev">Föråldrad</span></div>
+  <div class="d">Gissade hjulhusmått, före strukturkartan.</div>
+</a>
+<a class="doc arch" href="_arkiv/vanster-vagg-sektion.html">
+  <div class="t">Vänster väggsektion <span class="rev">Föråldrad</span></div>
+  <div class="d">Ersatt av strukturkartans skalenliga sidovy.</div>
+</a>
+<a class="doc arch" href="_arkiv/elcentral-uppstallning.html">
+  <div class="t">Elcentral uppställning <span class="rev">Föråldrad</span></div>
+  <div class="d">Gissade mått. Ritas om mot verkligt hjulhusmått.</div>
+</a>
+<a class="doc arch" href="_arkiv/strukturkarta-vanster-revA.html">
+  <div class="t">Strukturkarta vänster <span class="rev">Rev A</span></div>
+  <div class="d">Sammanslagen till Rev C.</div>
+</a>
+<a class="doc arch" href="_arkiv/strukturkarta-hoger-revA.html">
+  <div class="t">Strukturkarta höger <span class="rev">Rev A</span></div>
+  <div class="d">Sammanslagen till Rev C.</div>
+</a>
+
+<div class="note good">
+  <b>Nästa steg:</b> ta med mätprotokollet ut till bilen och fyll i de tolv måtten. Då kan strukturkartan gå från underlag till konstruktionsritning, och planlösningen ritas om med verkliga fackmått.
+</div>
+
+<footer>
+  Underlag för planering — inte installationsritningar. Verifiera alla mått mot fordonet innan kapning.
+  230V-installation utförs av behörig elektriker; gasol och värme kräver certifierad installatör.<br>
+  <a href="https://github.com/invest2apex/van">github.com/invest2apex/van</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ducato — viktbudget</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--red:#c8372d;--green:#3f8f6b;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.5;padding:0 0 70px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:24px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(24px,5vw,36px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:640px}
+
+  .verdict{border-radius:12px;padding:18px 20px;margin-bottom:18px;border:2px solid}
+  .verdict.bad{background:#fbe4e1;border-color:var(--red)}
+  .verdict h2{font-family:"Barlow Semi Condensed",sans-serif;font-size:20px;color:#8e241c;margin-bottom:6px}
+  .verdict p{font-size:14px;color:#7a2f26}
+
+  .chassis{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:22px}
+  @media(min-width:640px){.chassis{grid-template-columns:1fr 1fr}}
+  .cbox{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px;position:relative}
+  .cbox.fail{border:2px solid var(--red)}
+  .cbox.pass{border:2px solid var(--green)}
+  .cbox .tl{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cbox h3{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:19px;color:var(--ink);margin:2px 0 10px}
+  .row{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;border-bottom:1px solid #f0f1ee}
+  .row:last-child{border-bottom:none}
+  .row b{font-family:"Barlow Semi Condensed",sans-serif}
+  .res{margin-top:10px;padding-top:10px;border-top:2px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .res .big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:26px}
+  .cbox.fail .res .big{color:var(--red)}
+  .cbox.pass .res .big{color:var(--green)}
+  .flag{position:absolute;top:-11px;right:12px;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:20px;color:#fff}
+  .cbox.fail .flag{background:var(--red)}
+  .cbox.pass .flag{background:var(--green)}
+
+  h2.sec{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:21px;color:var(--ink);margin:26px 0 12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px}
+  th{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 14px;background:#f5f6f3;border-bottom:1px solid var(--line);color:var(--muted)}
+  th.n,td.n{text-align:right}
+  td{padding:9px 14px;border-bottom:1px solid #f0f1ee}
+  tr:last-child td{border-bottom:none}
+  tr.grp td{background:#f5f6f3;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;color:var(--ink);font-size:13px;letter-spacing:.04em}
+  tr.tot td{background:var(--ink);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:15px}
+  td.n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap}
+  .warnitem{color:var(--red);font-weight:600}
+  .note{background:#fbe9cd;border:1px solid #f0d5a6;border-radius:10px;padding:13px 16px;margin-top:16px;font-size:13.5px;color:#7a4f0d}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .lever{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:9px;padding:12px 15px;margin-top:10px;font-size:13.5px}
+  .lever b{font-family:"Barlow Semi Condensed",sans-serif;color:var(--ink)}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}.cbox,table,.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Viktbudget · lastvikt</div>
+  <h1>Klarar du lastvikten?</h1>
+  <div class="sub">Bygget som det ser ut nu — vätskeburen värme, 300 Ah, vinteranpassat — vägt mot Ducatos chassialternativ.</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="verdict bad">
+  <h2>Kort svar: standardchassit (3 500 kg) räcker inte</h2>
+  <p>Bygget landar på ca <b>860 kg</b> färdigt och lastat. Med en tjänstevikt kring 2 200 kg för en L4H3 med automat blir totalen ca <b>3 060 kg</b> — det ser ut att gå, men marginalen är för tunn för att lita på, och den försvinner så fort ni packar verkligt. <b>Du behöver Maxi/Heavy-chassit</b> (och du har körkortet för det).</p>
+</div>
+
+<div class="chassis">
+  <div class="cbox fail">
+    <span class="flag">För tight</span>
+    <div class="tl">Standard</div>
+    <h3>3 500 kg</h3>
+    <div class="row"><span>Tjänstevikt (L4H3, automat)</span><b>~2 200 kg</b></div>
+    <div class="row"><span>Bygge + utrustning</span><b>~860 kg</b></div>
+    <div class="row"><span>Totalt</span><b>~3 060 kg</b></div>
+    <div class="res"><span>Marginal kvar</span><span class="big">~440 kg</span></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Låter mycket — men här ska rymmas 2 personer, hund, cyklar, skidor, kläder, mat, verktyg. Det äts upp snabbt, och du kör lastad året om.</p>
+  </div>
+
+  <div class="cbox pass">
+    <span class="flag">Rekommenderas</span>
+    <div class="tl">Maxi / Heavy</div>
+    <h3>4 250–4 400 kg</h3>
+    <div class="row"><span>Tjänstevikt (förstärkt chassi)</span><b>~2 300 kg</b></div>
+    <div class="row"><span>Bygge + utrustning</span><b>~860 kg</b></div>
+    <div class="row"><span>Totalt</span><b>~3 160 kg</b></div>
+    <div class="res"><span>Marginal kvar</span><span class="big">~1 240 kg</span></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">Rejäl marginal, kraftigare bromsar och fjädring. Kräver körkort för över 3,5 t — <b>vilket du har</b> (körkort före 1996).</p>
+  </div>
+</div>
+
+<h2 class="sec">Viktbudget — komponent för komponent</h2>
+
+<table>
+  <tr><th>Post</th><th>Kommentar</th><th class="n">Vikt</th></tr>
+
+  <tr class="grp"><td colspan="2">Stomme &amp; inredning</td><td class="n">~300 kg</td></tr>
+  <tr><td>Isolering (butyl, cellgummi, PIR, ull)</td><td>butyl är tyngst — täck bara ~25–30 %</td><td class="n">45 kg</td></tr>
+  <tr><td>Golvuppbyggnad + golvmaterial</td><td>inkl. läkt och skivor</td><td class="n">50 kg</td></tr>
+  <tr><td>Väggpanel, tak, klädsel</td><td></td><td class="n">40 kg</td></tr>
+  <tr><td>Möbelstommar (kök, skåp, bänk)</td><td>poppel/lättviktsplywood</td><td class="n">90 kg</td></tr>
+  <tr><td>Säng + ribbotten + madrass</td><td></td><td class="n">55 kg</td></tr>
+  <tr><td>Snurrfästen förarsäten</td><td>2 st konsoler</td><td class="n">20 kg</td></tr>
+
+  <tr class="grp"><td colspan="2">El</td><td class="n">~75 kg</td></tr>
+  <tr><td>LiFePO₄ 300 Ah</td><td class="warnitem">600 Ah hade varit +30 kg — rätt att välja bort</td><td class="n">32 kg</td></tr>
+  <tr><td>MultiPlus-II 12/3000</td><td>tung enhet, montera lågt</td><td class="n">19 kg</td></tr>
+  <tr><td>Solpaneler + fästen</td><td>på taket — höjer tyngdpunkten</td><td class="n">20 kg</td></tr>
+  <tr><td>MPPT, Orion, shunt, bussbarrar</td><td></td><td class="n">4 kg</td></tr>
+  <tr><td>Kabel (grovkabel väger)</td><td></td><td class="n">15 kg</td></tr>
+
+  <tr class="grp"><td colspan="2">Värme — vätskeburen</td><td class="n">~50 kg</td></tr>
+  <tr><td>Dieselpanna (Autoterm Flow 5D)</td><td></td><td class="n">12 kg</td></tr>
+  <tr><td>Golvslingor + spridarplattor</td><td>alu-plattor är tyngre än man tror</td><td class="n">20 kg</td></tr>
+  <tr><td>Glykol i systemet</td><td class="warnitem">vätskan väger — full krets</td><td class="n">12 kg</td></tr>
+  <tr><td>Pump, expansionskärl, växlare, ventiler</td><td></td><td class="n">10 kg</td></tr>
+
+  <tr class="grp"><td colspan="2">Vatten (fyllt — värsta fallet)</td><td class="n">~150 kg</td></tr>
+  <tr><td>Färskvatten 100 L</td><td class="warnitem">1 liter = 1 kg. Största enskilda posten.</td><td class="n">100 kg</td></tr>
+  <tr><td>Gråvatten 40 L</td><td>räkna med att den är full ibland</td><td class="n">40 kg</td></tr>
+  <tr><td>Tankar, pump, rör</td><td>tomvikt</td><td class="n">18 kg</td></tr>
+
+  <tr class="grp"><td colspan="2">Våtrum &amp; kök</td><td class="n">~110 kg</td></tr>
+  <tr><td>Skjutvägg + skena + tätskikt</td><td></td><td class="n">35 kg</td></tr>
+  <tr><td>Kassettoalett (fylld)</td><td></td><td class="n">25 kg</td></tr>
+  <tr><td>Kompressorkyl 50 L</td><td></td><td class="n">25 kg</td></tr>
+  <tr><td>Spis, ho, bänkskiva, vitvaror</td><td></td><td class="n">25 kg</td></tr>
+
+  <tr class="grp"><td colspan="2">Luckor, gas &amp; vinter</td><td class="n">~75 kg</td></tr>
+  <tr><td>MaxxFan + Heki + fönster</td><td></td><td class="n">25 kg</td></tr>
+  <tr><td>Gasolflaskor (2 st, fyllda) + skåp</td><td></td><td class="n">35 kg</td></tr>
+  <tr><td>Vinterkit (termogardiner, isolerluckor)</td><td></td><td class="n">15 kg</td></tr>
+
+  <tr class="grp"><td colspan="2">Last &amp; personer</td><td class="n">~100 kg + folk</td></tr>
+  <tr><td>2 cyklar</td><td class="warnitem">i garaget — bakom bakaxeln</td><td class="n">30 kg</td></tr>
+  <tr><td>Skidor + utrustning</td><td></td><td class="n">20 kg</td></tr>
+  <tr><td>Kläder, mat, verktyg, husgeråd</td><td>underskattas alltid</td><td class="n">50 kg</td></tr>
+  <tr><td>Arbetsplats (2 skärmar, laptop, tillbehör)</td><td></td><td class="n">10 kg</td></tr>
+
+  <tr class="tot"><td colspan="2">SUMMA BYGGE + LAST (exkl. personer &amp; hund)</td><td class="n">~860 kg</td></tr>
+  <tr class="tot"><td colspan="2">+ 2 personer + hund</td><td class="n">~1 030 kg</td></tr>
+</table>
+
+<div class="note">
+  <b>Två saker som förvånar de flesta:</b> Vatten är den tyngsta enskilda posten i hela bygget — 100 L färskvatten väger lika mycket som en vuxen person. Och <b>var</b> vikten sitter spelar roll: cyklarna i garaget ligger bakom bakaxeln, vilket lastar bakaxeln hårdare än totalvikten antyder. <b>Väg bilen på en fordonsvåg när du är klar</b> — axel för axel, inte bara totalt. Både totalvikt och axeltryck måste hålla.
+</div>
+
+<h2 class="sec">Om du ändå vill klämma in dig på 3 500 kg</h2>
+
+<div class="lever"><b>Mindre färskvattentank (100 → 60 L):</b> sparar 40 kg direkt. Den enklaste och största besparingen som finns. Du fyller oftare, men i Norden är vatten sällan långt bort.</div>
+<div class="lever"><b>Skippa golvvärmen:</b> tillbaka till luftburen dieselvärmare sparar ~35 kg och 20–30 mm golvhöjd. Men då tappar du vinterkapaciteten du precis valde.</div>
+<div class="lever"><b>Batteri 300 → 200 Ah:</b> sparar ~11 kg. Kostar dig autonomi — troligen fel ställe att spara.</div>
+<div class="lever"><b>Snålare med butyl:</b> 25–30 % täckning räcker. Full täckning kan lägga på 20–30 kg helt i onödan.</div>
+
+<div class="note" style="background:#e0efe7;border-color:#bfe0cd;color:#245c42">
+  <b>Men den ärliga rekommendationen kvarstår:</b> gå upp till Maxi/Heavy-chassit. Du har körkortet, du får kraftigare bromsar och fjädring på köpet, och du slipper köra ett bygge som ständigt tangerar sin gräns. Att ligga nära maxvikt sliter på fordonet, försämrar köregenskaperna och gör att en enda extra väska kan tippa dig över — vilket är ett försäkringsproblem, inte bara ett tekniskt.
+</div>
+
+<div class="foot">Vikterna är uppskattningar för planering — verifiera mot komponenternas datablad och väg bilen på fordonsvåg efter bygget. Tjänstevikt varierar med utrustningsnivå; kolla registreringsbeviset på just din bil.</div>
+</div>
+</body>
+</html>

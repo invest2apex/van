@@ -1,0 +1,13 @@
+# Fiat påbyggarmanualer — upphovsrättsskyddade, ingår ej i repot
+*.pdf
+kallor/*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp

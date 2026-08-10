@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ducato — strukturkarta (komplett)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--red:#c8372d;--green:#3f8f6b;--blue:#2f6fb0;}
+  *{box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.55;padding:0 0 70px;margin:0}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:26px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(24px,5vw,36px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:680px}
+
+  h2.sec{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:21px;color:var(--ink);margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+  h2.sec .n{font-size:14px;color:var(--amber);border:1.5px solid var(--amber);border-radius:4px;padding:1px 7px}
+
+  .board{background:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(27,35,45,.18);margin-bottom:14px}
+  .board .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:6px}
+  .board .cap span{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#8fa0ab}
+  .board .cap b{font-family:"Barlow Semi Condensed",sans-serif;color:var(--amber);letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+  svg{display:block;width:100%;height:auto;background:#f7f5f0}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;margin-bottom:10px}
+  th{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 14px;background:#f5f6f3;border-bottom:1px solid var(--line);color:var(--muted)}
+  th.n,td.n{text-align:right}
+  td{padding:9px 14px;border-bottom:1px solid #f0f1ee;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap}
+  tr.hl td{background:#fdf6ec}
+  .ok{color:var(--green);font-weight:600;font-size:11.5px;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.05em}
+  .est{color:#a5620b;font-weight:600;font-size:11.5px;font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.05em}
+  .fill{display:inline-block;min-width:70px;border-bottom:1.5px dotted #a7b0b8;height:15px}
+
+  .note{background:#fbe9cd;border:1px solid #f0d5a6;border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13.5px;color:#7a4f0d}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .note.warn{background:#fbe4e1;border-color:#e6b5ae;color:#8e241c}
+  .note.good{background:#e0efe7;border-color:#bfe0cd;color:#245c42}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}.board,table,.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Konstruktionsunderlag · Rev C</div>
+  <h1>Strukturkarta — komplett</h1>
+  <div class="sub">Bärande struktur, mått och regler för Fiat Ducato skåp — sidor, tak, golv, hjulhus och håltagning i ett dokument. Underlag för alla ritningar i projektet.</div><div style="font-size:12px;color:#8fa0ab;margin-top:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px">Källa: <b>Fiat Professional — Converters Manual, Ducato (2017)</b>, kap. 2 "Bodywork and Chassis". Ersätter tidigare separata strukturkartor för vänster och höger sida (Rev A).</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="note warn">
+  <b>Läs detta först — en viktig begränsning.</b> Fiats manual märker tak- och golvritningarna <i>"strictly for information only"</i> och ger <b>inga utsatta mått</b> på ribbdelning, facklägen eller balkavstånd. Det som är bekräftat nedan är hämtat ur måttsatta ritningar; resten är rimliga arbetsvärden märkta <span class="est">ARBETSVÄRDE</span> som du måste ersätta med egna mätningar innan något kapas. Mätprotokollet längst ner är gjort för att skrivas ut och fyllas i.
+</div>
+
+<h2 class="sec"><span class="n">1</span>Höjdreferens — sidans nivåer</h2>
+
+<div class="board">
+  <div class="cap"><span>Tvärsnitt genom sidan · skalenligt i höjd</span><b>H3 · råmått bar plåt</b></div>
+  <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Höjdreferens för sidans strukturnivåer">
+    <defs>
+      <marker id="hA" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,1 L8,7 z" fill="#5f7a8a"/></marker>
+      <marker id="hB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M8,4 L0,1 L0,7 z" fill="#5f7a8a"/></marker>
+    </defs>
+    <!-- scale: 0mm at y=500, 2172mm at y=60 → 440px / 2172mm = 0.2026 px/mm -->
+
+    <!-- wall band -->
+    <rect x="250" y="60" width="300" height="440" fill="#f0eee8" stroke="#b7bfb6" stroke-width="1.5"/>
+
+    <!-- floor -->
+    <line x1="180" y1="500" x2="700" y2="500" stroke="#1b232d" stroke-width="3"/>
+    <!-- roof -->
+    <line x1="180" y1="60" x2="700" y2="60" stroke="#1b232d" stroke-width="2.5"/>
+
+    <!-- sill / lower rail 0-400 -->
+    <rect x="250" y="419" width="300" height="81" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.3"/>
+    <text x="400" y="465" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" letter-spacing="1">NEDRE BALK / TRÖSKEL</text>
+
+    <!-- lower bay 400-1150 -->
+    <rect x="250" y="267" width="300" height="152" fill="#eef1ee" stroke="#a7b0b8" stroke-width="1.3"/>
+    <text x="400" y="338" fill="#5c6b74" font-family="Barlow Semi Condensed" font-size="14" text-anchor="middle" letter-spacing="1">NEDRE FACK</text>
+    <text x="400" y="358" fill="#7d8a94" font-family="Inter" font-size="11" text-anchor="middle">≈ 750 mm högt</text>
+
+    <!-- mid rail 1150-1210 -->
+    <rect x="250" y="255" width="300" height="12" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+
+    <!-- upper bay 1210-1950 -->
+    <rect x="250" y="105" width="300" height="150" fill="#dbe8de" stroke="#3f8f6b" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="400" y="170" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="14" text-anchor="middle" letter-spacing="1">ÖVRE FACK</text>
+    <text x="400" y="190" fill="#4a8776" font-family="Inter" font-size="11" text-anchor="middle">≈ 800 mm högt</text>
+    <text x="400" y="210" fill="#4a8776" font-family="Inter" font-size="10" text-anchor="middle">fönster / flare tas upp här</text>
+
+    <!-- upper rail 1950-2172 -->
+    <rect x="250" y="60" width="300" height="45" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.3"/>
+    <text x="400" y="88" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" letter-spacing="1">ÖVRE BALK (takrail)</text>
+
+    <!-- anchor point at 775 -->
+    <circle cx="290" cy="343" r="9" fill="#e8951c"/>
+    <circle cx="290" cy="343" r="3.5" fill="#f7f5f0"/>
+    <line x1="299" y1="343" x2="560" y2="343" stroke="#e8951c" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="568" y="347" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="12">LASTFÖRANKRING</text>
+
+    <!-- sliding door top 1520 -->
+    <line x1="250" y1="192" x2="560" y2="192" stroke="#c8372d" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="568" y="196" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="12">SKJUTDÖRRENS ÖK</text>
+
+    <!-- level ticks & labels -->
+    <g font-family="Barlow Semi Condensed" font-size="13" fill="#1b232d">
+      <line x1="200" y1="500" x2="250" y2="500" stroke="#5f7a8a" stroke-width="1.2"/><text x="194" y="504" text-anchor="end">0</text>
+      <line x1="200" y1="419" x2="250" y2="419" stroke="#5f7a8a" stroke-width="1.2"/><text x="194" y="423" text-anchor="end" fill="#a5620b">≈400</text>
+      <line x1="200" y1="343" x2="250" y2="343" stroke="#e8951c" stroke-width="2"/><text x="194" y="347" text-anchor="end" fill="#a5620b" font-weight="700">775</text>
+      <line x1="200" y1="267" x2="250" y2="267" stroke="#5f7a8a" stroke-width="1.2"/><text x="194" y="271" text-anchor="end" fill="#a5620b">≈1150</text>
+      <line x1="200" y1="192" x2="250" y2="192" stroke="#c8372d" stroke-width="1.6"/><text x="194" y="196" text-anchor="end" fill="#8e241c" font-weight="700">1520</text>
+      <line x1="200" y1="105" x2="250" y2="105" stroke="#5f7a8a" stroke-width="1.2"/><text x="194" y="109" text-anchor="end" fill="#a5620b">≈1950</text>
+      <line x1="200" y1="60" x2="250" y2="60" stroke="#1b232d" stroke-width="2"/><text x="194" y="64" text-anchor="end" font-weight="700">2172</text>
+    </g>
+    <text x="150" y="290" fill="#68727c" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" transform="rotate(-90 150 290)">HÖJD ÖVER DURK (mm)</text>
+
+    <!-- bay height dims on right -->
+    <line x1="640" y1="419" x2="640" y2="267" stroke="#5f7a8a" stroke-width="1.2" marker-start="url(#hB)" marker-end="url(#hA)"/>
+    <text x="654" y="347" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="12">≈750</text>
+    <line x1="640" y1="255" x2="640" y2="105" stroke="#3f8f6b" stroke-width="1.2" marker-start="url(#hB)" marker-end="url(#hA)"/>
+    <text x="654" y="185" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="12">≈800</text>
+
+    <!-- finished heights note -->
+    <g transform="translate(700,60)">
+      <rect x="0" y="0" width="180" height="130" rx="6" fill="#fff" stroke="#d3d8d1"/>
+      <text x="12" y="22" font-family="Barlow Semi Condensed" font-size="12" font-weight="700" fill="#1b232d">EFTER INREDNING</text>
+      <text x="12" y="44" font-family="Inter" font-size="10.5" fill="#4d5b64">Golv −60 mm</text>
+      <text x="12" y="62" font-family="Inter" font-size="10.5" fill="#4d5b64">Golvvärme −25 mm</text>
+      <text x="12" y="80" font-family="Inter" font-size="10.5" fill="#4d5b64">Tak/panel −40 mm</text>
+      <line x1="12" y1="92" x2="168" y2="92" stroke="#d3d8d1"/>
+      <text x="12" y="112" font-family="Barlow Semi Condensed" font-size="14" font-weight="700" fill="#a5620b">≈ 2 045 mm fritt</text>
+    </g>
+  </svg>
+</div>
+
+<table>
+  <tr><th>Nivå</th><th>Vad det är</th><th class="n">Höjd</th><th class="n">Status</th></tr>
+  <tr><td>Durk</td><td>Golvplåtens överkant, nollreferens</td><td class="n">0</td><td class="n ok">BEKRÄFTAT</td></tr>
+  <tr><td>Nedre balk ök</td><td>Tröskelns/nedre balkens överkant — under denna nivå är plåten dubbel</td><td class="n">≈400</td><td class="n est">ARBETSVÄRDE</td></tr>
+  <tr class="hl"><td><b>Lastförankring</b></td><td>Förstärkta punkter i plåten. Samma läge för alla hjulbaser.</td><td class="n">775</td><td class="n ok">BEKRÄFTAT</td></tr>
+  <tr><td>Mittbalk</td><td>Midjelinjen — där yttre karosslinjen och skjutdörrens skena ligger</td><td class="n">≈1150</td><td class="n est">ARBETSVÄRDE</td></tr>
+  <tr class="hl"><td><b>Skjutdörrens överkant</b></td><td>Dörröppningens höjd — samma på H2 och H3</td><td class="n">1520</td><td class="n ok">BEKRÄFTAT</td></tr>
+  <tr><td>Övre balk uk</td><td>Takrailens underkant</td><td class="n">≈1950</td><td class="n est">ARBETSVÄRDE</td></tr>
+  <tr><td>Tak (bar plåt)</td><td>Invändig höjd H3 före isolering</td><td class="n">2172</td><td class="n ok">BEKRÄFTAT</td></tr>
+</table>
+
+<div class="note">
+  <b>Så räknar du fackets storlek:</b> fackhöjd = (nästa balknivå) − (föregående balknivå). Med arbetsvärdena blir <b>nedre facket ≈750 mm</b> och <b>övre facket ≈800 mm</b> högt. Bredden får du ur stolpavståndet, som du mäter enligt protokollet. Fackets fria yta = höjd × bredd, minus <b>15 mm</b> kvarvarande plåtkant runt om för gummilistfönster, eller <b>20–25 mm</b> för limmade.
+</div>
+
+<div class="note warn">
+  <b>Flaren mot övre facket:</b> Longsleeper-urtaget är <b>547 mm högt</b>. Mot ett övre fack på ≈800 mm går det ihop med ≈125 mm marginal upptill och nedtill — men bara om urtaget centreras i facket och inte glider in i mitt- eller övre balken. Det är den kritiska kontrollen innan du beställer.
+</div>
+
+<h2 class="sec"><span class="n">2</span>Hela vänster sida med höjdnivåerna pålagda</h2>
+
+<div class="board">
+  <div class="cap"><span>Vänster sida (förarsida) · skalenlig i både höjd och längd</span><b>L4 · fram vänster · bak höger</b></div>
+  <svg viewBox="0 0 1240 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skalenlig vänster sida med höjdnivåer">
+    <defs>
+      <marker id="fA" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,1 L8,7 z" fill="#5f7a8a"/></marker>
+      <marker id="fB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M8,4 L0,1 L0,7 z" fill="#5f7a8a"/></marker>
+    </defs>
+    <!-- vertical scale: 0mm=y520, 2172mm=y80 (0.2026 px/mm) · horizontal: 0mm=x140, 4070mm=x965 -->
+
+    <!-- horizontal level bands -->
+    <rect x="140" y="80" width="825" height="45" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+    <rect x="140" y="125" width="825" height="150" fill="#f5f4f0"/>
+    <rect x="140" y="275" width="825" height="12" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1"/>
+    <rect x="140" y="287" width="825" height="152" fill="#f5f4f0"/>
+    <rect x="140" y="439" width="825" height="81" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+
+    <!-- floor & roof -->
+    <line x1="140" y1="520" x2="965" y2="520" stroke="#1b232d" stroke-width="3"/>
+    <line x1="140" y1="80" x2="965" y2="80" stroke="#1b232d" stroke-width="2.5"/>
+
+    <!-- band labels -->
+    <text x="552" y="107" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">ÖVRE BALK (takrail)</text>
+    <text x="552" y="483" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">NEDRE BALK / TRÖSKEL</text>
+
+    <!-- pillars (working positions) -->
+    <g fill="#8b98a3" stroke="#5f6b76" stroke-width="1.2">
+      <rect x="140" y="80" width="14" height="440"/>
+      <rect x="366" y="80" width="14" height="440"/>
+      <rect x="599" y="80" width="14" height="440"/>
+      <rect x="802" y="80" width="14" height="440"/>
+      <rect x="951" y="80" width="14" height="440"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="9.5" fill="#fff" text-anchor="middle">
+      <text x="147" y="200" transform="rotate(-90 147 200)">B</text>
+      <text x="373" y="200" transform="rotate(-90 373 200)">P1</text>
+      <text x="606" y="200" transform="rotate(-90 606 200)">P2</text>
+      <text x="809" y="200" transform="rotate(-90 809 200)">P3</text>
+      <text x="958" y="200" transform="rotate(-90 958 200)">D</text>
+    </g>
+
+    <!-- upper bays (free) -->
+    <g fill="#dbe8de" stroke="#3f8f6b" stroke-width="1.5" stroke-dasharray="6 4">
+      <rect x="154" y="125" width="212" height="150"/>
+      <rect x="380" y="125" width="219" height="150"/>
+      <rect x="613" y="125" width="189" height="150"/>
+      <rect x="816" y="125" width="135" height="150"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="11" fill="#2f6f5c" text-anchor="middle">
+      <text x="260" y="196">ÖVRE FACK 1</text><text x="260" y="212" font-size="9.5" fill="#4a8776">≈1 100 × 800</text>
+      <text x="489" y="196">ÖVRE FACK 2</text><text x="489" y="212" font-size="9.5" fill="#4a8776">≈1 080 × 800</text>
+      <text x="707" y="196">ÖVRE FACK 3</text><text x="707" y="212" font-size="9.5" fill="#4a8776">≈930 × 800</text>
+      <text x="883" y="196">FACK 4</text><text x="883" y="212" font-size="9.5" fill="#4a8776">≈670 × 800</text>
+    </g>
+
+    <!-- lower bays -->
+    <g fill="#eef1ee" stroke="#a7b0b8" stroke-width="1.1">
+      <rect x="154" y="287" width="212" height="152"/>
+      <rect x="380" y="287" width="219" height="152"/>
+      <rect x="613" y="287" width="189" height="152"/>
+      <rect x="816" y="287" width="135" height="152"/>
+    </g>
+    <text x="260" y="368" fill="#7d8a94" font-family="Barlow Semi Condensed" font-size="10" text-anchor="middle">NEDRE FACK ≈750 h</text>
+
+    <!-- wheel arch -->
+    <path d="M626 520 L626 470 Q626 443 660 443 L774 443 Q808 443 808 470 L808 520 z" fill="#d8d5cd" stroke="#8b98a3" stroke-width="1.6"/>
+    <text x="717" y="490" fill="#68727c" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">HJULHUS</text>
+
+    <!-- anchor points at 775mm -->
+    <g fill="#e8951c">
+      <circle cx="220" cy="363" r="6"/><circle cx="310" cy="363" r="6"/>
+      <circle cx="440" cy="363" r="6"/><circle cx="540" cy="363" r="6"/>
+      <circle cx="860" cy="363" r="6"/><circle cx="920" cy="363" r="6"/>
+    </g>
+
+    <!-- FLARE overlay in upper bay 3-4 -->
+    <rect x="700" y="145" width="262" height="111" fill="none" stroke="#2f6fb0" stroke-width="2.2" stroke-dasharray="7 4"/>
+    <text x="831" y="138" fill="#2f6fb0" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">FLARE-URTAG 1 295 × 547 — kontrollera mot P3!</text>
+
+    <!-- height level lines & labels -->
+    <g font-family="Barlow Semi Condensed" font-size="12">
+      <line x1="80" y1="520" x2="140" y2="520" stroke="#5f7a8a" stroke-width="1.1"/><text x="74" y="524" text-anchor="end" fill="#1b232d">0</text>
+      <line x1="80" y1="439" x2="140" y2="439" stroke="#5f7a8a" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="443" text-anchor="end" fill="#a5620b">≈400</text>
+      <line x1="80" y1="363" x2="965" y2="363" stroke="#e8951c" stroke-width="1.4" stroke-dasharray="5 4"/><text x="74" y="367" text-anchor="end" fill="#a5620b" font-weight="700">775</text>
+      <line x1="80" y1="281" x2="140" y2="281" stroke="#5f7a8a" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="285" text-anchor="end" fill="#a5620b">≈1150</text>
+      <line x1="80" y1="212" x2="965" y2="212" stroke="#c8372d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".55"/><text x="74" y="216" text-anchor="end" fill="#8e241c" font-weight="700">1520</text>
+      <line x1="80" y1="125" x2="140" y2="125" stroke="#5f7a8a" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="129" text-anchor="end" fill="#a5620b">≈1950</text>
+      <line x1="80" y1="80" x2="140" y2="80" stroke="#5f7a8a" stroke-width="1.1"/><text x="74" y="84" text-anchor="end" fill="#1b232d" font-weight="700">2172</text>
+    </g>
+    <text x="34" y="300" fill="#68727c" font-family="Barlow Semi Condensed" font-size="11.5" text-anchor="middle" transform="rotate(-90 34 300)">HÖJD ÖVER DURK (mm)</text>
+
+    <!-- bay height dims right -->
+    <line x1="1000" y1="439" x2="1000" y2="287" stroke="#5f7a8a" stroke-width="1.1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="1012" y="367" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="11.5">≈750</text>
+    <line x1="1000" y1="275" x2="1000" y2="125" stroke="#3f8f6b" stroke-width="1.1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="1012" y="205" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="11.5">≈800</text>
+    <line x1="1065" y1="520" x2="1065" y2="80" stroke="#1b232d" stroke-width="1.1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="1078" y="305" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="12" font-weight="700">2172</text>
+
+    <!-- length dims -->
+    <line x1="140" y1="560" x2="366" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="253" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">≈1 150</text>
+    <line x1="366" y1="560" x2="599" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="482" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">≈1 150</text>
+    <line x1="599" y1="560" x2="802" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="700" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">≈1 000</text>
+    <line x1="802" y1="560" x2="965" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="883" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">≈770</text>
+    <line x1="140" y1="600" x2="965" y2="600" stroke="#1b232d" stroke-width="1.2" marker-start="url(#fB)" marker-end="url(#fA)"/>
+    <text x="552" y="616" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" font-weight="700">4 070 — lastlängd L4</text>
+
+    <!-- scale bar -->
+    <line x1="1100" y1="560" x2="1201" y2="560" stroke="#1b232d" stroke-width="2"/>
+    <line x1="1100" y1="554" x2="1100" y2="566" stroke="#1b232d" stroke-width="2"/>
+    <line x1="1201" y1="554" x2="1201" y2="566" stroke="#1b232d" stroke-width="2"/>
+    <text x="1150" y="578" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">0 — 500 mm</text>
+  </svg>
+</div>
+
+<table>
+  <tr><th>Fack (övre)</th><th class="n">Bredd</th><th class="n">Höjd</th><th class="n">Fri yta efter 20 mm kant</th><th class="n">Status</th></tr>
+  <tr><td>Övre fack 1 (B → P1)</td><td class="n">≈1 100</td><td class="n">≈800</td><td class="n">≈1 060 × 760</td><td class="n est">ARBETSVÄRDE</td></tr>
+  <tr><td>Övre fack 2 (P1 → P2)</td><td class="n">≈1 080</td><td class="n">≈800</td><td class="n">≈1 040 × 760</td><td class="n est">ARBETSVÄRDE</td></tr>
+  <tr class="hl"><td>Övre fack 3 (P2 → P3)</td><td class="n">≈930</td><td class="n">≈800</td><td class="n">≈890 × 760</td><td class="n est">ARBETSVÄRDE</td></tr>
+  <tr><td>Fack 4 (P3 → D)</td><td class="n">≈670</td><td class="n">≈800</td><td class="n">≈630 × 760</td><td class="n est">ARBETSVÄRDE</td></tr>
+</table>
+
+<div class="note warn">
+  <b>Här syns problemet med flaren svart på vitt.</b> Urtaget är <b>1 295 mm brett</b> — bredare än något enskilt fack i den här uppställningen. Med arbetsvärdena skulle det <b>skära rakt igenom stolpe P3</b>. Tre möjliga utfall när du mätt:
+  <ul style="margin:6px 0 0 18px">
+    <li><b>Ett fack är brett nog</b> (≥1 335 mm inkl. kantmarginal) → flaren får plats, allt väl</li>
+    <li><b>Inget fack räcker</b> → flaren måste ha ram runt om som kopplas till originalstolpar och längsgående balkar enligt avsn. 2.46, alternativt väljs en kortare flare</li>
+    <li><b>Stolpavståndet är större på L4</b> än mina arbetsvärden — fullt möjligt, L4 har längre fack än den medellånga bilen manualens ritning visar</li>
+  </ul>
+  <p style="margin-top:8px">Punkt 4 och 5 i mätprotokollet avgör vilket. <b>Mät innan du beställer flaren.</b></p>
+</div>
+
+<h2 class="sec"><span class="n">3</span>Hela höger sida med höjdnivåerna pålagda</h2>
+
+<div class="board">
+  <div class="cap"><span>Höger sida (skjutdörrssida) · samma skala som vänster</span><b>L4 · fram vänster · bak höger</b></div>
+  <svg viewBox="0 0 1240 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skalenlig höger sida med höjdnivåer">
+    <defs>
+      <marker id="rA" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,1 L8,7 z" fill="#5f7a8a"/></marker>
+      <marker id="rB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M8,4 L0,1 L0,7 z" fill="#5f7a8a"/></marker>
+      <pattern id="nogo2" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="9" height="9" fill="#f7e3df"/><line x1="0" y1="0" x2="0" y2="9" stroke="#c8372d" stroke-width="2" opacity=".5"/>
+      </pattern>
+    </defs>
+
+    <!-- level bands -->
+    <rect x="140" y="80" width="825" height="45" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+    <rect x="140" y="125" width="825" height="150" fill="#f5f4f0"/>
+    <rect x="140" y="275" width="825" height="12" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1"/>
+    <rect x="140" y="287" width="825" height="152" fill="#f5f4f0"/>
+    <rect x="140" y="439" width="825" height="81" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+
+    <line x1="140" y1="520" x2="965" y2="520" stroke="#1b232d" stroke-width="3"/>
+    <line x1="140" y1="80" x2="965" y2="80" stroke="#1b232d" stroke-width="2.5"/>
+    <text x="552" y="107" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">ÖVRE BALK (takrail)</text>
+
+    <!-- SLIDING DOOR APERTURE 600→1850mm -->
+    <rect x="262" y="212" width="253" height="278" fill="#fdf6ec" stroke="#e8951c" stroke-width="2.8"/>
+    <text x="388" y="330" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="13" font-weight="700" text-anchor="middle" letter-spacing=".5">SKJUTDÖRR</text>
+    <text x="388" y="350" fill="#c78a2b" font-family="Inter" font-size="10.5" text-anchor="middle">1 250 × 1 520</text>
+    <!-- reinforced sill under door -->
+    <rect x="262" y="490" width="253" height="30" fill="url(#nogo2)" stroke="#c8372d" stroke-width="1.3"/>
+    <text x="388" y="510" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="9.5" text-anchor="middle">FÖRSTÄRKT TRÖSKEL</text>
+
+    <!-- guide rail behind door (door slides back over this) -->
+    <rect x="515" y="269" width="253" height="18" fill="url(#nogo2)" stroke="#c8372d" stroke-width="1.3"/>
+    <text x="641" y="263" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="10" text-anchor="middle">YTTRE STYRSKENA — dörren glider ut hit</text>
+    <rect x="515" y="112" width="253" height="13" fill="url(#nogo2)" stroke="#c8372d" stroke-width="1.1"/>
+
+    <!-- pillars -->
+    <g fill="#8b98a3" stroke="#5f6b76" stroke-width="1.2">
+      <rect x="140" y="80" width="14" height="440"/>
+      <rect x="802" y="80" width="14" height="440"/>
+      <rect x="951" y="80" width="14" height="440"/>
+    </g>
+    <!-- B and C pillars heavy -->
+    <g fill="#5f6b76" stroke="#3f4a55" stroke-width="1.4">
+      <rect x="248" y="80" width="16" height="440"/>
+      <rect x="513" y="80" width="16" height="440"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="9.5" fill="#fff" text-anchor="middle">
+      <text x="147" y="180" transform="rotate(-90 147 180)">A/B</text>
+      <text x="256" y="180" transform="rotate(-90 256 180)" font-weight="700">B</text>
+      <text x="521" y="180" transform="rotate(-90 521 180)" font-weight="700">C</text>
+      <text x="809" y="180" transform="rotate(-90 809 180)">P3</text>
+      <text x="958" y="180" transform="rotate(-90 958 180)">D</text>
+    </g>
+
+    <!-- free bays -->
+    <g fill="#dbe8de" stroke="#3f8f6b" stroke-width="1.5" stroke-dasharray="6 4">
+      <rect x="154" y="125" width="94" height="150"/>
+      <rect x="529" y="125" width="273" height="150"/>
+      <rect x="816" y="125" width="135" height="150"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="10.5" fill="#2f6f5c" text-anchor="middle">
+      <text x="201" y="192">FACK A</text><text x="201" y="207" font-size="9" fill="#4a8776">≈460×800</text>
+      <text x="665" y="192" font-size="12">FACK B — störst</text><text x="665" y="208" font-size="9.5" fill="#4a8776">≈1 350 × 800 · fabriksfönstrets läge</text>
+      <text x="883" y="192">FACK C</text><text x="883" y="207" font-size="9" fill="#4a8776">≈670×800</text>
+    </g>
+
+    <!-- lower bays -->
+    <g fill="#eef1ee" stroke="#a7b0b8" stroke-width="1.1">
+      <rect x="154" y="287" width="94" height="152"/>
+      <rect x="529" y="287" width="273" height="152"/>
+      <rect x="816" y="287" width="135" height="152"/>
+    </g>
+
+    <!-- wheel arch -->
+    <path d="M626 520 L626 470 Q626 443 660 443 L774 443 Q808 443 808 470 L808 520 z" fill="#d8d5cd" stroke="#8b98a3" stroke-width="1.6"/>
+    <text x="717" y="490" fill="#68727c" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">HJULHUS</text>
+
+    <!-- anchor points — only where sill unbroken -->
+    <g fill="#e8951c">
+      <circle cx="196" cy="363" r="6"/>
+      <circle cx="570" cy="363" r="6"/><circle cx="640" cy="363" r="6"/>
+      <circle cx="860" cy="363" r="6"/><circle cx="920" cy="363" r="6"/>
+    </g>
+    <text x="388" y="380" fill="#8e241c" font-family="Inter" font-size="9.5" text-anchor="middle" font-style="italic">inga förankringspunkter i dörröppningen</text>
+
+    <!-- height levels -->
+    <g font-family="Barlow Semi Condensed" font-size="12">
+      <line x1="80" y1="520" x2="140" y2="520" stroke="#5f7a8a" stroke-width="1.1"/><text x="74" y="524" text-anchor="end" fill="#1b232d">0</text>
+      <line x1="80" y1="439" x2="140" y2="439" stroke="#5f7a8a" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="443" text-anchor="end" fill="#a5620b">≈400</text>
+      <line x1="80" y1="363" x2="965" y2="363" stroke="#e8951c" stroke-width="1.4" stroke-dasharray="5 4"/><text x="74" y="367" text-anchor="end" fill="#a5620b" font-weight="700">775</text>
+      <line x1="80" y1="281" x2="140" y2="281" stroke="#5f7a8a" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="285" text-anchor="end" fill="#a5620b">≈1150</text>
+      <line x1="80" y1="212" x2="965" y2="212" stroke="#c8372d" stroke-width="1.3" stroke-dasharray="5 4"/><text x="74" y="216" text-anchor="end" fill="#8e241c" font-weight="700">1520</text>
+      <line x1="80" y1="125" x2="140" y2="125" stroke="#5f7a8a" stroke-width="1" stroke-dasharray="4 3"/><text x="74" y="129" text-anchor="end" fill="#a5620b">≈1950</text>
+      <line x1="80" y1="80" x2="140" y2="80" stroke="#5f7a8a" stroke-width="1.1"/><text x="74" y="84" text-anchor="end" fill="#1b232d" font-weight="700">2172</text>
+    </g>
+    <text x="34" y="300" fill="#68727c" font-family="Barlow Semi Condensed" font-size="11.5" text-anchor="middle" transform="rotate(-90 34 300)">HÖJD ÖVER DURK (mm)</text>
+
+    <!-- right dims -->
+    <line x1="1000" y1="439" x2="1000" y2="287" stroke="#5f7a8a" stroke-width="1.1" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="1012" y="367" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="11.5">≈750</text>
+    <line x1="1000" y1="275" x2="1000" y2="125" stroke="#3f8f6b" stroke-width="1.1" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="1012" y="205" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="11.5">≈800</text>
+    <line x1="1065" y1="520" x2="1065" y2="80" stroke="#1b232d" stroke-width="1.1" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="1078" y="305" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="12" font-weight="700">2172</text>
+
+    <!-- length dims -->
+    <line x1="140" y1="560" x2="248" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="194" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">≈530</text>
+    <line x1="264" y1="560" x2="513" y2="560" stroke="#e8951c" stroke-width="1.2" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="388" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" font-weight="700">1 250 dörr</text>
+    <line x1="529" y1="560" x2="802" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="665" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">≈1 350</text>
+    <line x1="816" y1="560" x2="965" y2="560" stroke="#5f7a8a" stroke-width="1" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="890" y="575" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">≈670</text>
+    <line x1="140" y1="600" x2="965" y2="600" stroke="#1b232d" stroke-width="1.2" marker-start="url(#rB)" marker-end="url(#rA)"/>
+    <text x="552" y="616" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" font-weight="700">4 070 — lastlängd L4</text>
+  </svg>
+</div>
+
+<table>
+  <tr><th>Fack (övre)</th><th class="n">Bredd</th><th class="n">Höjd</th><th class="n">Fri yta efter 20 mm kant</th><th>Användning</th></tr>
+  <tr><td>Fack A (framför dörren)</td><td class="n">≈460</td><td class="n">≈800</td><td class="n">≈420 × 760</td><td>för smalt för fönster; skåp/hylla</td></tr>
+  <tr class="hl"><td><b>Fack B (bakom dörren)</b></td><td class="n">≈1 350</td><td class="n">≈800</td><td class="n">≈1 310 × 760</td><td>fabriksfönstrets läge — enda realistiska fönsterläget</td></tr>
+  <tr><td>Fack C (bakre)</td><td class="n">≈670</td><td class="n">≈800</td><td class="n">≈630 × 760</td><td>litet fönster eller skåp</td></tr>
+</table>
+
+<div class="note good">
+  <b>En intressant sak framträder när sidorna ligger i samma skala:</b> <b>fack B på höger sida (≈1 350 mm) är det bredaste enskilda facket i hela bilen.</b> Om flarens 1 295 mm inte får plats i något vänsterfack, kan höger sida faktiskt vara det bredare alternativet rent geometriskt. Men det är samtidigt sidan med skjutdörren och styrskenan — och en flare där skulle sitta rakt ovanför dörrens utglidningszon. <b>Förarsidan förblir det rätta valet</b>, men det säger något om hur tajt marginalerna är: mätningen avgör.
+</div>
+
+<div class="note warn">
+  <b>Höger sida har bara ≈2 480 mm fri väggyta totalt</b> (530 + 1 350 + 670, minus stolpar) mot vänster sidas ≈3 900 mm. Skjutdörren tar bort nästan en tredjedel av väggen. Det är den geometriska grunden till att köket måste bäras av skåpen i fack A, B och C — och att bänkskivan över dörröppningen bara kan vara en uppfällbar flik utan väggfäste.
+</div>
+
+<h3 style="font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:17px;color:#1b232d;margin:20px 0 10px">Vad höger sida betyder för bygget</h3>
+
+<div class="rule okbox">
+  <span class="ref">Köket</span>
+  <h4>Bänkytan går över — skåpen gör det inte</h4>
+  <p>Ovanför midjelinjen är väggen fri i de två facken, men <b>styrskenan</b> gör att du inte kan fästa i plåten längs dörrens utglidningszon. Köksbänken kan spänna över hela sträckan som en skiva, men den måste <b>bäras av skåpen i de två fria facken</b>, inte av väggen mitt över dörren. Bänkfliken över öppningen ska vara uppfällbar.</p>
+</div>
+
+<div class="rule warnbox">
+  <span class="ref">Fönster</span>
+  <h4>Sidofönster på höger sida — bara i det bakre facket</h4>
+  <p>Enligt avsnitt 2.46 får fönster inte tas upp i strukturstolpar. På höger sida innebär det i praktiken att <b>endast det bakre facket (mellan C- och D-stolpe)</b> är realistiskt — det är också där fabriken sätter sitt fönster. Facket framför dörren är för litet för att vara meningsfullt.</p>
+</div>
+
+<div class="rule">
+  <span class="ref">Infästning</span>
+  <h4>Tung last ska ner i tröskeln — men inte vid dörren</h4>
+  <p>Lastförankringspunkterna på 775 mm finns bara där tröskeln är obruten, alltså framför och bakom dörröppningen. Ett kylskåpstorn eller annan tung enhet ska stå i ett av dessa lägen, förankrat i förstärkt plåt — inte mitt emot dörren där tröskeln är instegsförstärkt men saknar förankringspunkter.</p>
+</div>
+
+<div class="note good">
+  <b>Sammanfattat: höger sida är en "två-fack-vägg".</b> Ett litet fack framför dörren, ett större bakom, och däremellan 1 250 mm som bara får bära uppfällbar bänkskiva. Det bekräftar den layout vi kom fram till — kök på höger sida runt dörren fungerar, men kyltornet och all tung infästning måste hamna i något av de två facken. Vänster sida, med hela obrutna fack, är rätt plats för våtrummets skjutvägg.
+</div>
+
+<div class="note warn">
+  <b>Mät detta i bilen innan ritningen låses:</b>
+  <ul style="margin:6px 0 0 18px">
+    <li>Avstånd från B-stolpe till dörröppningens framkant (= fackets bredd framför dörren)</li>
+    <li>Avstånd från dörröppningens bakkant till D-stolpen (= fackets bredd bakom dörren)</li>
+    <li>Hur långt bakåt den yttre styrskenan sträcker sig när dörren är helt öppen</li>
+    <li>Tröskelns höjd och bredd i dörröppningen</li>
+  </ul>
+  <p style="margin-top:8px">Punkt 3 är den som oftast överraskar: dörren glider ut <b>över</b> ytterplåten bakom öppningen, vilket gör att den zonen inte kan användas för utvändiga tillbehör — och invändigt sitter skenans infästning i vägen.</p>
+</div>
+
+
+<h2 class="sec"><span class="n">4</span>Taket — ribbor och luckzon</h2>
+
+<div class="board">
+  <div class="cap"><span>Taket sett uppifrån · samma skala som sidorna</span><b>L4 · fram vänster · bak höger</b></div>
+  <svg viewBox="0 0 1240 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strukturkarta över taket med mått">
+    <defs>
+      <marker id="tA" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,1 L8,7 z" fill="#5f7a8a"/></marker>
+      <marker id="tB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M8,4 L0,1 L0,7 z" fill="#5f7a8a"/></marker>
+    </defs>
+    <!-- scale 0.2026 px/mm · length 0mm=x140 → 4070mm=x965 · width 0mm=y120 → 1870mm=y499 -->
+
+    <!-- roof outline -->
+    <rect x="140" y="120" width="825" height="379" rx="8" fill="#f0eee8" stroke="#1b232d" stroke-width="2.5"/>
+
+    <!-- side rails -->
+    <rect x="140" y="120" width="825" height="48" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+    <rect x="140" y="451" width="825" height="48" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
+    <text x="552" y="149" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">TAKRAIL VÄNSTER (förarsida)</text>
+    <text x="552" y="480" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">TAKRAIL HÖGER (skjutdörrssida)</text>
+
+    <!-- longitudinal corrugations -->
+    <g stroke="#cfccc3" stroke-width="1.4">
+      <line x1="152" y1="182" x2="953" y2="182"/><line x1="152" y1="203" x2="953" y2="203"/>
+      <line x1="152" y1="224" x2="953" y2="224"/><line x1="152" y1="245" x2="953" y2="245"/>
+      <line x1="152" y1="266" x2="953" y2="266"/><line x1="152" y1="287" x2="953" y2="287"/>
+      <line x1="152" y1="308" x2="953" y2="308"/><line x1="152" y1="329" x2="953" y2="329"/>
+      <line x1="152" y1="350" x2="953" y2="350"/><line x1="152" y1="371" x2="953" y2="371"/>
+      <line x1="152" y1="392" x2="953" y2="392"/><line x1="152" y1="413" x2="953" y2="413"/>
+      <line x1="152" y1="434" x2="953" y2="434"/>
+    </g>
+
+    <!-- transverse ribs at pillar positions -->
+    <g fill="#8b98a3" stroke="#5f6b76" stroke-width="1.2">
+      <rect x="366" y="168" width="14" height="283"/>
+      <rect x="599" y="168" width="14" height="283"/>
+      <rect x="802" y="168" width="14" height="283"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="9.5" fill="#fff" text-anchor="middle">
+      <text x="373" y="315" transform="rotate(-90 373 315)">RIBBA</text>
+      <text x="606" y="315" transform="rotate(-90 606 315)">RIBBA</text>
+      <text x="809" y="315" transform="rotate(-90 809 315)">RIBBA</text>
+    </g>
+
+    <!-- free zones -->
+    <g fill="#dbe8de" opacity=".55" stroke="#3f8f6b" stroke-width="1.4" stroke-dasharray="6 4">
+      <rect x="152" y="176" width="214" height="267"/>
+      <rect x="380" y="176" width="219" height="267"/>
+      <rect x="613" y="176" width="189" height="267"/>
+      <rect x="816" y="176" width="137" height="267"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="10.5" fill="#2f6f5c" text-anchor="middle">
+      <text x="259" y="432">ZON 1</text><text x="489" y="432">ZON 2</text>
+      <text x="707" y="432">ZON 3</text><text x="884" y="432">ZON 4</text>
+    </g>
+
+    <!-- SOLAR ZONE 1: 1100 x 1350mm = 223 x 274px -->
+    <rect x="154" y="178" width="212" height="263" fill="#2b3641" stroke="#1b232d" stroke-width="1.6" rx="3"/>
+    <g stroke="#4a5866" stroke-width="1">
+      <line x1="154" y1="222" x2="366" y2="222"/><line x1="154" y1="266" x2="366" y2="266"/>
+      <line x1="154" y1="310" x2="366" y2="310"/><line x1="154" y1="354" x2="366" y2="354"/>
+      <line x1="154" y1="398" x2="366" y2="398"/>
+      <line x1="260" y1="178" x2="260" y2="441"/>
+    </g>
+    <text x="260" y="300" fill="#e8951c" font-family="Barlow Semi Condensed" font-size="13" font-weight="700" text-anchor="middle">SOLPANEL</text>
+    <text x="260" y="318" fill="#9fb0bc" font-family="Inter" font-size="10" text-anchor="middle">≈1 050 × 1 300</text>
+    <text x="260" y="334" fill="#9fb0bc" font-family="Inter" font-size="10" text-anchor="middle">≈250–300 W</text>
+
+    <!-- MAXXFAN in zone 2 (over kitchen): 400x400mm = 81x81px -->
+    <rect x="449" y="269" width="81" height="81" fill="#fdf6ec" stroke="#e8951c" stroke-width="2.4"/>
+    <text x="489" y="300" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" font-weight="700" text-anchor="middle">MAXX</text>
+    <text x="489" y="314" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" font-weight="700" text-anchor="middle">FAN</text>
+    <text x="489" y="329" fill="#c78a2b" font-family="Inter" font-size="9" text-anchor="middle">400×400</text>
+    <text x="489" y="245" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">över köket — matos &amp; fukt</text>
+
+    <!-- SOLAR ZONE 3: 950 x 1350mm -->
+    <rect x="613" y="178" width="189" height="263" fill="#2b3641" stroke="#1b232d" stroke-width="1.6" rx="3"/>
+    <g stroke="#4a5866" stroke-width="1">
+      <line x1="613" y1="222" x2="802" y2="222"/><line x1="613" y1="266" x2="802" y2="266"/>
+      <line x1="613" y1="310" x2="802" y2="310"/><line x1="613" y1="354" x2="802" y2="354"/>
+      <line x1="613" y1="398" x2="802" y2="398"/>
+      <line x1="707" y1="178" x2="707" y2="441"/>
+    </g>
+    <text x="707" y="300" fill="#e8951c" font-family="Barlow Semi Condensed" font-size="13" font-weight="700" text-anchor="middle">SOLPANEL</text>
+    <text x="707" y="318" fill="#9fb0bc" font-family="Inter" font-size="10" text-anchor="middle">≈900 × 1 300</text>
+    <text x="707" y="334" fill="#9fb0bc" font-family="Inter" font-size="10" text-anchor="middle">≈200–250 W</text>
+
+    <!-- HEKI in zone 4 (over bed): 700x500mm = 142x101px -->
+    <rect x="822" y="259" width="142" height="101" fill="#fdf6ec" stroke="#e8951c" stroke-width="2.4"/>
+    <text x="893" y="298" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="12" font-weight="700" text-anchor="middle">HEKI</text>
+    <text x="893" y="315" fill="#c78a2b" font-family="Inter" font-size="9.5" text-anchor="middle">700 × 500</text>
+    <text x="893" y="245" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">över sängen — ljus</text>
+    <!-- tight fit warning -->
+    <line x1="816" y1="380" x2="822" y2="380" stroke="#c8372d" stroke-width="2"/>
+    <line x1="964" y1="380" x2="953" y2="380" stroke="#c8372d" stroke-width="2"/>
+    <text x="893" y="396" fill="#8e241c" font-family="Inter" font-size="9" text-anchor="middle">endast ≈35 mm marginal per sida</text>
+
+    <!-- roof rack attachment points at rib positions -->
+    <g fill="#e8951c">
+      <circle cx="373" cy="144" r="6"/><circle cx="606" cy="144" r="6"/><circle cx="809" cy="144" r="6"/>
+      <circle cx="373" cy="475" r="6"/><circle cx="606" cy="475" r="6"/><circle cx="809" cy="475" r="6"/>
+    </g>
+    <text x="1000" y="148" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10">← TAKRÄCKESFÄSTEN</text>
+    <text x="1000" y="161" fill="#c78a2b" font-family="Inter" font-size="9">sitter i ribbornas läge</text>
+
+    <!-- airflow arrow -->
+    <path d="M893 420 Q700 445 489 360" fill="none" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#tA)"/>
+    <text x="690" y="452" fill="#2f6fb0" font-family="Inter" font-size="10" text-anchor="middle" font-style="italic">korsflöde: luft in via Heki/fönster → ut via MaxxFan</text>
+
+    <!-- LENGTH DIMENSIONS -->
+    <g font-family="Barlow Semi Condensed" font-size="11" fill="#a5620b">
+      <line x1="140" y1="540" x2="366" y2="540" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/>
+      <text x="253" y="555" text-anchor="middle">≈1 150</text>
+      <line x1="380" y1="540" x2="599" y2="540" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/>
+      <text x="489" y="555" text-anchor="middle">≈1 150</text>
+      <line x1="613" y1="540" x2="802" y2="540" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/>
+      <text x="707" y="555" text-anchor="middle">≈1 000</text>
+      <line x1="816" y1="540" x2="965" y2="540" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/>
+      <text x="890" y="555" text-anchor="middle">≈770</text>
+    </g>
+    <line x1="140" y1="586" x2="965" y2="586" stroke="#1b232d" stroke-width="1.2" marker-start="url(#tB)" marker-end="url(#tA)"/>
+    <text x="552" y="602" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" font-weight="700">4 070 — taklängd L4</text>
+
+    <!-- WIDTH DIMENSIONS -->
+    <line x1="1000" y1="120" x2="1000" y2="499" stroke="#1b232d" stroke-width="1.2" marker-start="url(#tB)" marker-end="url(#tA)"/>
+    <text x="1014" y="315" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="12" font-weight="700" transform="rotate(90 1014 315)">1 870 total bredd</text>
+    <line x1="1070" y1="168" x2="1070" y2="451" stroke="#3f8f6b" stroke-width="1.2" marker-start="url(#tB)" marker-end="url(#tA)"/>
+    <text x="1084" y="315" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" transform="rotate(90 1084 315)">≈1 400 fri takyta</text>
+    <line x1="115" y1="120" x2="115" y2="168" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/>
+    <text x="104" y="148" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="end">≈235</text>
+
+    <text x="552" y="622" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" letter-spacing=".5">Kapning av strukturribbor är INTE tillåten (avsn. 2.45) — luckorna centreras i zonerna</text>
+  </svg>
+</div>
+
+<table>
+  <tr><th>Zon</th><th class="n">Längd</th><th>Innehåll</th><th>Motivering</th></tr>
+  <tr><td>Zon 1 (front)</td><td class="n">≈1 150</td><td><b>Solpanel ≈250–300 W</b></td><td>Fri yta över lounge/arbetsplats — ingen lucka behövs där</td></tr>
+  <tr class="hl"><td>Zon 2</td><td class="n">≈1 150</td><td><b>MaxxFan Deluxe</b></td><td>Över köket: matos och fukt ut där de uppstår. Termostaten sitter där hunden är på dagen.</td></tr>
+  <tr><td>Zon 3</td><td class="n">≈1 000</td><td><b>Solpanel ≈200–250 W</b></td><td>Över våtrum/övergång — våtrummet har egen frånluftsfläkt</td></tr>
+  <tr class="hl"><td>Zon 4 (bak)</td><td class="n">≈770</td><td><b>Heki 700 × 500</b></td><td>Över sängen: ljus, vädring, stjärnhimmel. Luftintag för korsflödet.</td></tr>
+</table>
+
+<div class="note good">
+  <b>Varför den här fördelningen.</b> Fläkt över köket och takfönster över sängen är marknadens standardval, och skälen håller för din bil: matos och matlagningsfukt dras ut där de uppstår, du slipper fläktljud och eventuellt regndropp rakt över huvudet, och Heki ger ljus och vädring i sovdelen. <b>Korsflödet</b> — luft in via Heki och bakvagnens fönster, ut via MaxxFan i mitten — är det som faktiskt kyler bilen. Med termostat kan MaxxFan gå medan du är borta och hålla hunden sval.
+</div>
+
+<div class="note warn">
+  <b>Heki i zon 4 är den enda tajta punkten.</b> 700 mm lucka i en 770 mm zon ger bara <b>≈35 mm marginal per sida</b> mot ribborna — det räcker i teorin men lämnar inget utrymme för mätfel. Zon 4 är dessutom den zon vars längd är mest osäker, eftersom den beror på var bakersta ribban faktiskt sitter. Två utvägar om det inte går ihop: <b>byt plats på Heki och solpanelen</b> (Heki till zon 3 med 1 000 mm, gott om plats), eller välj en <b>Mini Heki 400 × 400</b> som får plats var som helst.
+</div>
+
+<div class="note">
+  <b>Solcellsytan:</b> zon 1 och 3 ger tillsammans ca <b>1 950 × 1 300 mm</b> användbar yta efter marginal mot takrail och ribbor — realistiskt <b>450–550 W</b> i två paneler. Det överträffar de 300–400 W som ligger i bygglistan, så du kan gå upp i effekt om vinterbruket kräver det. <b>Panelerna får limmas över ribborna</b> (bara håltagning är förbjuden), så en enda större panel går också — men då tappar du flexibiliteten att flytta luckorna efter mätning.
+</div>
+
+<div class="note good">
+  <b>Hitta ribborna utan att riva innertaket:</b> de sitter i samma lägen som takräckesfästena, som är synliga utifrån. Mät mellan fästena så har du hela takstrukturen kartlagd. Ribborna antas här ligga i linje med sidostolparna — normalt, eftersom stolpe och takbåge bildar en ringram — men verifiera när du mäter.
+</div>
+
+<h2 class="sec"><span class="n">5</span>Golvet — tvärbalkar och förankring</h2>
+
+<div class="board">
+  <div class="cap"><span>Golvet sett uppifrån · schematisk</span><b>Fram vänster · bak höger</b></div>
+  <svg viewBox="0 0 1120 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strukturkarta över golvet">
+    <rect x="80" y="60" width="960" height="280" rx="6" fill="#f0eee8" stroke="#1b232d" stroke-width="2.5"/>
+
+    <!-- longitudinal floor corrugations -->
+    <g stroke="#c9c6bd" stroke-width="2">
+      <line x1="96" y1="118" x2="1024" y2="118"/><line x1="96" y1="140" x2="1024" y2="140"/>
+      <line x1="96" y1="162" x2="1024" y2="162"/><line x1="96" y1="184" x2="1024" y2="184"/>
+      <line x1="96" y1="206" x2="1024" y2="206"/><line x1="96" y1="228" x2="1024" y2="228"/>
+      <line x1="96" y1="250" x2="1024" y2="250"/><line x1="96" y1="272" x2="1024" y2="272"/>
+    </g>
+    <text x="170" y="300" fill="#9a968c" font-family="Inter" font-size="10.5">längsgående sickar i golvplåten</text>
+
+    <!-- transverse crossmembers -->
+    <g fill="#8b98a3" stroke="#5f6b76" stroke-width="1.3">
+      <rect x="300" y="60" width="26" height="280"/>
+      <rect x="560" y="60" width="26" height="280"/>
+      <rect x="820" y="60" width="26" height="280"/>
+    </g>
+    <g font-family="Barlow Semi Condensed" font-size="11" fill="#fff" text-anchor="middle">
+      <text x="313" y="200" transform="rotate(-90 313 200)">TVÄRBALK</text>
+      <text x="573" y="200" transform="rotate(-90 573 200)">TVÄRBALK</text>
+      <text x="833" y="200" transform="rotate(-90 833 200)">TVÄRBALK</text>
+    </g>
+
+    <!-- anchor hooks along both edges -->
+    <g fill="#e8951c">
+      <rect x="150" y="74" width="26" height="9" rx="3"/><rect x="230" y="74" width="26" height="9" rx="3"/>
+      <rect x="380" y="74" width="26" height="9" rx="3"/><rect x="460" y="74" width="26" height="9" rx="3"/>
+      <rect x="640" y="74" width="26" height="9" rx="3"/><rect x="720" y="74" width="26" height="9" rx="3"/>
+      <rect x="900" y="74" width="26" height="9" rx="3"/><rect x="960" y="74" width="26" height="9" rx="3"/>
+      <rect x="150" y="317" width="26" height="9" rx="3"/><rect x="230" y="317" width="26" height="9" rx="3"/>
+      <rect x="380" y="317" width="26" height="9" rx="3"/><rect x="460" y="317" width="26" height="9" rx="3"/>
+      <rect x="640" y="317" width="26" height="9" rx="3"/><rect x="720" y="317" width="26" height="9" rx="3"/>
+      <rect x="900" y="317" width="26" height="9" rx="3"/><rect x="960" y="317" width="26" height="9" rx="3"/>
+    </g>
+    <text x="560" y="98" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing=".5">LASTFÖRANKRINGSKROKAR — i golvets ytterkant, där tvärbalk möter tröskel</text>
+
+    <!-- wheel arches -->
+    <rect x="700" y="60" width="150" height="34" fill="#d8d5cd" stroke="#8b98a3" stroke-width="1.5"/>
+    <rect x="700" y="306" width="150" height="34" fill="#d8d5cd" stroke="#8b98a3" stroke-width="1.5"/>
+    <text x="775" y="82" fill="#68727c" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">HJULHUS</text>
+    <text x="775" y="328" fill="#68727c" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">HJULHUS</text>
+
+    <text x="560" y="372" fill="#245c42" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" letter-spacing=".5">Tung last förankras i tvärbalk eller förankringskrok — aldrig enbart i golvplåten</text>
+  </svg>
+</div>
+
+<div class="note">
+  <b>Golvets uppbyggnad:</b> plåten har <b>längsgående sickar</b> (styvhet i längdled) och bärs av <b>tvärgående balkar</b> under. Manualens snitt B-B visar att förankringarna sitter i golvets ytterkant, där tvärbalken möter tröskeln. <b>Konsekvens för bygget:</b> batteri, vattentankar, elpanel och möbelramar ska förankras i eller vid tvärbalkarna. Skruvar man bara i golvplåten mellan sickarna river infästningen loss vid en inbromsning — plåten där är tunn och bär ingenting.
+</div>
+
+<h2 class="sec"><span class="n">6</span>Hjulhus — måttsatt enligt manual</h2>
+
+<table>
+  <tr><th>Spårvidd</th><th>Däck</th><th class="n">Y</th><th class="n">L</th><th class="n">L1</th><th class="n">W</th><th class="n">Z</th></tr>
+  <tr><td rowspan="2">Normal</td><td>225/70 R15 C</td><td class="n">83</td><td class="n">290</td><td class="n">365</td><td class="n">350</td><td class="n">400</td></tr>
+  <tr><td>225/75 R16 C</td><td class="n">83</td><td class="n">290</td><td class="n">380</td><td class="n">370</td><td class="n">450</td></tr>
+  <tr><td rowspan="2">Bred (Maxi)</td><td>225/70 R15 C</td><td class="n">173</td><td class="n">300</td><td class="n">365</td><td class="n">350</td><td class="n">410</td></tr>
+  <tr><td>225/75 R16 C</td><td class="n">173</td><td class="n">300</td><td class="n">380</td><td class="n">370</td><td class="n">460</td></tr>
+</table>
+<div class="note">
+  <b>Detta är hjulets maximala rörelseutrymme, inte hjulhusets plåtmått.</b> Måtten inkluderar 10 mm spel mot däck vid osymmetrisk gungning med maximal fjädringsutslag — utan kedjor. Bygger du in något mot hjulhuset måste utrymmet respekteras, annars slår hjulet i vid full fjädring. <b>Din bil är Maxi med bred spårvidd</b> — använd raden Y=173. Kör du 16-tumsdäck gäller Z=460 mm, alltså 50 mm mer höjd än 15 tum.
+</div>
+
+<h2 class="sec"><span class="n">7</span>Regler ur Fiats påbyggarmanual</h2>
+
+<div class="rule warnbox">
+  <span class="ref">Avsn. 2.45</span>
+  <h4>Taklucka får inte skära ribborna</h4>
+  <p>Lucka i taket är tillåtet under förutsättning att arbetet <b>inte berör ribborna</b> och att tätning och hållfasthet i den ändrade delen säkerställs. Om luckan tas upp på annan plats än den anvisade zonen är <b>kapning av strukturribbor inte tillåten</b> — strukturen måste under alla omständigheter återställas till ursprunglig funktion och styvhet.</p>
+  <p style="margin-top:6px"><b>För oss:</b> MaxxFan och Heki måste placeras mellan takribborna. Taket har en anvisad plan zon i mitten — den är förberedd för lucka.</p>
+</div>
+
+<div class="rule warnbox">
+  <span class="ref">Avsn. 2.46</span>
+  <h4>Sidofönster och flare — aldrig i stolpe</h4>
+  <p>Ett eller flera sidofönster får tas upp <b>förutsatt att de inte ligger på strukturstolparna</b>. Måste öppningen ändå hamna vid strukturen ska den ha en <b>ram runt om som förbinds med originalstolpar och längsgående balkar</b>, för att återställa karossens styvhet.</p>
+  <p style="margin-top:6px">Kvarvarande plåtkant runt öppningen ska vara minst <b>15 mm</b> för fönster med gummilist, och <b>20–25 mm</b> för limmade fönster.</p>
+  <p style="margin-top:6px"><b>För oss:</b> flarens urtag är 1 295 × 547 mm — stort nog att med stor sannolikhet nå en stolpe. Det är därför Longsleeper-tillverkaren föreskriver alu-lister runt urtaget. Mät stolpläget <b>innan</b> du bestämmer flarens position.</p>
+</div>
+
+<div class="rule">
+  <span class="ref">Avsn. 2.23</span>
+  <h4>Håltagningsregler</h4>
+  <p>Använd i första hand befintliga hål. Nya hål ska tas i balkens <b>vertikala liv</b>, gradas och brotschas. Vidare:</p>
+  <ul style="margin:6px 0 0 18px">
+    <li>Måttet "a" får <b>aldrig</b> vara mindre än 30 % av balkhöjden</li>
+    <li>Avstånd mellan intilliggande hål minst <b>50 mm</b></li>
+    <li>Håldiameter max <b>12 mm</b></li>
+    <li>Inga hål nära högt belastade zoner: fjäderinfästningar, stötdämpare, konsoler, tvärbalksfästen</li>
+  </ul>
+  <p style="margin-top:6px"><b>För oss:</b> hundens surröglor och all tung möbelinfästning ska gå i de förstärkta lastförankringspunkterna på 775 mm, inte i godtyckliga hål.</p>
+</div>
+
+<div class="rule warnbox">
+  <span class="ref">Avsn. 2.47</span>
+  <h4>Dieselvärmarens bränsleanslutning</h4>
+  <p>Bränslematningen ska anslutas till en <b>hjälptank kopplad till motorns returledning</b>. Direktanslutning till motorns bränsletank är <b>endast tillåten</b> om kretsen är oberoende av motorns matningsledningar och den nya kretsen är <b>hermetiskt tät</b>.</p>
+  <p style="margin-top:6px">Dessutom: kontrollera att batterikapacitet och generatoreffekt räcker för den ökade förbrukningen, och <b>säkra den nya kretsen</b>. Dra rör och kablar med hänsyn till värmepåverkan, och skydda utsatta partier.</p>
+  <p style="margin-top:6px"><b>För oss:</b> påverkar värmeblocket direkt. Din 180 A-generator täcker elbehovet med marginal.</p>
+</div>
+
+<div class="rule">
+  <span class="ref">Avsn. 2.16–2.17 / 2.53</span>
+  <h4>Övriga begränsningar</h4>
+  <p><b>Tak:</b> vid kapning måste strukturell styvhet, hyttens skyddsfunktion och <b>bältenas övre förankringspunkter</b> bevaras. <b>Hjulbas:</b> ändring avråds. <b>Åtkomlighet:</b> alla punkter som ska inspekteras och servas måste förbli åtkomliga, mekaniska enheter demonterbara, och motorns kyl- och insugsförhållanden oförändrade. Fri rörelse för bakhjulen ska säkerställas och hjulhusen placeras därefter.</p>
+</div>
+
+
+<h2 class="sec"><span class="n">8</span>Mätprotokoll — ta med ut till bilen</h2>
+
+<table>
+  <tr><th>#</th><th>Mät detta</th><th>Hur</th><th class="n">Värde</th></tr>
+  <tr><td>1</td><td>Nedre balkens överkant</td><td>Från durk upp till där dubbla plåten slutar</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>2</td><td>Mittbalkens läge (midjelinjen)</td><td>Från durk upp till mittbalkens centrum</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>3</td><td>Övre balkens underkant</td><td>Från durk upp till takrailens underkant</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>4</td><td>Stolplägen vänster sida</td><td>Från B-stolpen bakåt, centrum till centrum, alla stolpar</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>5</td><td>Stolpbredd</td><td>Hur bred varje stolpe är (tar bort från fackbredden)</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>6</td><td>Fack framför skjutdörren</td><td>B-stolpe → dörröppningens framkant</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>7</td><td>Fack bakom skjutdörren</td><td>Dörröppningens bakkant → D-stolpe</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>8</td><td>Styrskenans utsträckning</td><td>Öppna dörren helt — hur långt bakåt når den?</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>9</td><td>Takribbornas delning</td><td>Mät mellan takräckesfästena utifrån</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>10</td><td>Golvets tvärbalkar</td><td>Känn efter under golvplåten, eller mät under bilen</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>11</td><td>Hjulhusets plåtmått</td><td>Bredd, djup och höjd över durk — båda sidor</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>12</td><td>Invändig bredd</td><td>Mellan plåtarna vid midjelinjen, mitt i bilen</td><td class="n"><span class="fill"></span> mm</td></tr>
+</table>
+
+<div class="note good">
+  <b>Praktiskt tips för mätningen:</b> ta med maskeringstejp och en tuschpenna. Markera varje stolpe och ribba på plåten medan du mäter — då har du kartan kvar när du börjar isolera, och du slipper leta igen. Fotografera varje vägg med tejpmarkeringarna synliga; de bilderna blir underlaget vi ritar den slutliga versionen efter. <b>Punkt 9 är den smartaste:</b> ribborna sitter i samma läge som takräckesfästena, så du kan kartlägga hela taket utifrån utan att röra innertaket.
+</div>
+
+<div class="foot">Rev C · 7 augusti 2026. Sammanslagning av Rev A (vänster/höger sida, regler) och Rev B (höjder, tak, golv). Höjder märkta ARBETSVÄRDE är rimliga uppskattningar för planering, inte manualdata — ersätt med egna mätningar innan kapning. Tak- och golvritningarna i Fiats manual saknar utsatta mått och är märkta "strictly for information only".</div>
+</div>
+</body>
+</html>

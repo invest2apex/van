@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ducato — ritning, bygglista & budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b232d;--paper:#eceee9;--card:#ffffff;--line:#d3d8d1;--line-strong:#b7bfb6;
+    --text:#222a30;--muted:#68727c;--amber:#e8951c;--amber-soft:#fbe9cd;
+    --steel:#5f7a8a;--done:#3f8f6b;--done-soft:#e0efe7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.5;padding:0 0 80px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+  header{background:var(--ink);color:#eef1ee;padding:26px 0 20px;border-bottom:3px solid var(--amber)}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  header h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(25px,5.5vw,38px);line-height:1.02;letter-spacing:-.01em;margin:4px 0 12px}
+  .specstrip{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:14px}
+  .spec{flex:1 1 130px;padding:10px 14px 8px 0;border-right:1px solid rgba(255,255,255,.1)}
+  .spec:last-child{border-right:none}
+  .spec .k{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8fa0ab}
+  .spec .v{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:16px;color:#eef1ee}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
+  .sec-head .num{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--amber);letter-spacing:.05em;border:1.5px solid var(--amber);border-radius:4px;padding:1px 7px}
+  .sec-head h2{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;color:var(--ink)}
+  .tierbtn{margin-left:auto;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--card);border:1.5px solid var(--line-strong);border-radius:20px;padding:6px 16px;cursor:pointer}
+  .tierbtn.on{background:var(--amber);border-color:var(--amber);color:#fff}
+
+  .drawing{background:var(--ink);border-radius:12px;overflow:hidden;margin-top:4px;box-shadow:0 8px 30px rgba(27,35,45,.18)}
+  .drawing .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .drawing .cap span{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#8fa0ab}
+  .drawing .cap b{font-family:"Barlow Semi Condensed",sans-serif;color:var(--amber);letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+  svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:14px 22px;padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.1)}
+  .legend div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#c6cdd4}
+  .swatch{width:16px;height:16px;border-radius:3px;flex:none}
+
+  .notes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+  @media(min-width:560px){.notes{grid-template-columns:1fr 1fr}}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:13px 15px;border-left:3px solid var(--steel)}
+  .note.amber{border-left-color:var(--amber)}
+  .note h4{font-family:"Barlow Semi Condensed",sans-serif;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+  .note p{font-size:13.5px;color:#3d454c}
+
+  /* scenarios */
+  .scen{display:grid;grid-template-columns:1fr;gap:12px;margin-top:4px}
+  @media(min-width:620px){.scen{grid-template-columns:1fr 1fr 1fr}}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 16px 14px;position:relative}
+  .scard.pick{border:2px solid var(--amber);box-shadow:0 6px 22px rgba(232,149,28,.15)}
+  .scard .tagline{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .scard h3{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:18px;color:var(--ink);margin:2px 0 8px}
+  .scard .amt{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:30px;color:var(--ink);line-height:1}
+  .scard .break{font-size:12px;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  .scard.pick .amt{color:#a5620b}
+  .pickflag{position:absolute;top:-11px;right:12px;background:var(--amber);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:20px}
+  .saveline{margin-top:12px;background:var(--done-soft);border:1px solid #bfe0cd;border-radius:9px;padding:11px 14px;font-size:13.5px;color:#245c42}
+  .saveline b{font-family:"Barlow Semi Condensed",sans-serif}
+  .disc{font-size:12px;color:var(--muted);margin-top:12px}
+
+  .progress-bar{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 10px;margin-top:22px;border-bottom:1px solid var(--line)}
+  .progress-inner{display:flex;align-items:center;gap:12px}
+  .track{flex:1;height:8px;background:#dadfd8;border-radius:20px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--amber);border-radius:20px;transition:width .25s ease}
+  .count{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap}
+  .print-btn{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:none;border:1.5px solid var(--line-strong);border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  .print-btn:hover{border-color:var(--ink)}
+
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+  .cat.diy{border-color:#bfe0cd}
+  .cat-head{display:flex;align-items:center;gap:11px;padding:13px 16px;background:#f5f6f3;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .cat.diy .cat-head{background:var(--done-soft)}
+  .cat-head .tag{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:13px;color:#fff;background:var(--ink);border-radius:5px;padding:2px 8px;letter-spacing:.05em}
+  .cat.diy .cat-head .tag{background:var(--done)}
+  .cat-head h3{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:17px;color:var(--ink);flex:1;min-width:120px}
+  .cat-head .money{font-family:"Barlow Semi Condensed",sans-serif;font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap;line-height:1.35}
+  .cat-head .money b{color:var(--ink);font-weight:700}
+  .cat-head .money .lab{color:#a5620b}
+  .diybadge{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#245c42;background:#fff;border:1px solid #bfe0cd;border-radius:20px;padding:2px 9px}
+
+  ul{list-style:none}
+  li.item{display:flex;align-items:flex-start;gap:12px;padding:11px 16px;border-bottom:1px solid #eef0ec;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  li.item:last-child{border-bottom:none}
+  li.item:hover{background:#fafbf9}
+  .box{flex:none;width:20px;height:20px;border:2px solid var(--line-strong);border-radius:5px;margin-top:1px;position:relative;transition:.15s}
+  li.done .box{background:var(--done);border-color:var(--done)}
+  li.done .box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .txt{flex:1;min-width:0}
+  .txt .name{font-weight:500;font-size:14.5px;color:var(--text)}
+  .txt .ssub{font-size:12.5px;color:var(--muted);margin-top:1px}
+  li.done .txt .name{text-decoration:line-through;color:var(--muted)}
+  .price{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;text-align:right;margin-top:1px}
+  li.key .price{color:#a5620b}
+  li.done .price{color:var(--muted)}
+
+  .catnote{display:flex;gap:9px;padding:11px 16px;background:var(--amber-soft);border-top:1px solid #f0d5a6;font-size:12.5px;color:#7a4f0d;line-height:1.45}
+  .catnote .ic{flex:none;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;color:#a5620b}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}.progress-bar{display:none}.drawing{box-shadow:none;border:1px solid #999}.cat,.note,.scard{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Självbygge · konverteringsunderlag</div>
+    <h1>Ducato — ritning, bygglista &amp; budget</h1>
+    <div class="specstrip">
+      <div class="spec"><div class="k">Bas</div><div class="v">Ducato 2021+</div></div>
+      <div class="spec"><div class="k">Motor</div><div class="v">2.2 MJ3 · 140 hk</div></div>
+      <div class="spec"><div class="k">Kaross</div><div class="v">L3/L4 H3</div></div>
+      <div class="spec"><div class="k">Låda</div><div class="v">9-vxl ZF-automat</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="sec-head"><span class="num">A</span><h2>Planlösning ovanifrån</h2></div>
+
+  <div class="drawing">
+    <div class="cap"><span>Vy ovanifrån · schematisk</span><b>Fram överst · bak nederst</b></div>
+    <svg viewBox="0 0 400 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Planlösning av Ducato ovanifrån">
+      <defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#e8951c" stroke-width="1.1" opacity="0.5"/></pattern></defs>
+      <path d="M60 42 q140 -22 280 0 v676 h-280 z" fill="#212b36" stroke="#4a5866" stroke-width="2"/>
+      <path d="M64 48 q136 -20 272 0 v666 h-272 z" fill="#1a222b"/>
+      <rect x="82" y="62" width="52" height="52" rx="9" fill="none" stroke="#7b8b98" stroke-width="1.6"/>
+      <rect x="266" y="62" width="52" height="52" rx="9" fill="none" stroke="#7b8b98" stroke-width="1.6"/>
+      <text x="108" y="92" fill="#9fb0bc" font-family="Barlow Semi Condensed" font-size="10" text-anchor="middle">FÖRARE</text>
+      <text x="292" y="92" fill="#9fb0bc" font-family="Barlow Semi Condensed" font-size="10" text-anchor="middle">PASS.</text>
+      <text x="200" y="132" fill="#6f7f8b" font-family="Inter" font-size="9" text-anchor="middle">snurrbara säten (180°)</text>
+      <line x1="64" y1="150" x2="336" y2="150" stroke="#37434f" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="72" y="170" fill="#54636f" font-family="Barlow Semi Condensed" font-size="11" letter-spacing="1">ZON 1 · SITTGRUPP + ARBETSPLATS</text>
+      <rect x="72" y="180" width="96" height="42" rx="4" fill="#26313c" stroke="#4a5866" stroke-width="1.3"/>
+      <text x="120" y="205" fill="#aab8c3" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">ARBETSPLATS</text>
+      <rect x="232" y="180" width="96" height="42" rx="4" fill="#26313c" stroke="#4a5866" stroke-width="1.3"/>
+      <text x="280" y="205" fill="#aab8c3" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">SOFFA/BÄNK</text>
+      <text x="200" y="240" fill="#6f7f8b" font-family="Inter" font-size="9" text-anchor="middle">fällbord mellan säten</text>
+      <rect x="150" y="252" width="100" height="46" rx="6" fill="url(#hatch)" stroke="#e8951c" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <circle cx="170" cy="275" r="6" fill="#e8951c"/><circle cx="230" cy="275" r="6" fill="#e8951c"/>
+      <circle cx="170" cy="275" r="2.4" fill="#1a222b"/><circle cx="230" cy="275" r="2.4" fill="#1a222b"/>
+      <text x="200" y="293" fill="#f0b968" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle" letter-spacing="1">HUNDPLATS · 2× SURRÖGLA</text>
+      <line x1="64" y1="312" x2="336" y2="312" stroke="#37434f" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <rect x="330" y="312" width="10" height="96" fill="#e8951c" opacity="0.28"/>
+      <text x="352" y="362" fill="#8fa0ab" font-family="Barlow Semi Condensed" font-size="10" text-anchor="middle" transform="rotate(90 352 362)">SKJUTDÖRR</text>
+      <text x="72" y="332" fill="#54636f" font-family="Barlow Semi Condensed" font-size="11" letter-spacing="1">ZON 2 · VÅTRUM + KÖK</text>
+      <rect x="72" y="342" width="86" height="70" rx="4" fill="#26313c" stroke="#4a5866" stroke-width="1.3"/>
+      <text x="115" y="372" fill="#aab8c3" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">VÅTRUM</text>
+      <line x1="82" y1="388" x2="148" y2="388" stroke="#e8951c" stroke-width="2" stroke-dasharray="3 2"/>
+      <text x="115" y="404" fill="#f0b968" font-family="Inter" font-size="8.5" text-anchor="middle">skjutvägg = dusch</text>
+      <rect x="242" y="342" width="86" height="70" rx="4" fill="#26313c" stroke="#4a5866" stroke-width="1.3"/>
+      <text x="285" y="378" fill="#aab8c3" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">KÖK</text>
+      <text x="285" y="392" fill="#7c8c98" font-family="Inter" font-size="9" text-anchor="middle">kyl · spis · ho</text>
+      <line x1="64" y1="426" x2="336" y2="426" stroke="#37434f" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="72" y="446" fill="#54636f" font-family="Barlow Semi Condensed" font-size="11" letter-spacing="1">ZON 3 · TVÄRSÄNG ÖVER GARAGE</text>
+      <rect x="72" y="456" width="256" height="150" rx="6" fill="#26313c" stroke="#4a5866" stroke-width="1.4"/>
+      <rect x="82" y="466" width="236" height="130" rx="4" fill="none" stroke="#5f7a8a" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <text x="200" y="520" fill="#c3d0da" font-family="Barlow Semi Condensed" font-size="13" text-anchor="middle" letter-spacing="1">SÄNG 140 × 187</text>
+      <text x="200" y="540" fill="#7c8c98" font-family="Inter" font-size="10" text-anchor="middle">golv ~115 cm över durk</text>
+      <text x="200" y="576" fill="#6f7f8b" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1.5">— GARAGE UNDER —</text>
+      <text x="200" y="592" fill="#6f7f8b" font-family="Inter" font-size="9" text-anchor="middle">2 cyklar · vatten · gasol · utrustning</text>
+      <path d="M64 714 h272" stroke="#e8951c" stroke-width="2.4" opacity="0.55"/>
+      <text x="200" y="732" fill="#8fa0ab" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle" letter-spacing="1.5">BAKDÖRRAR (garageåtkomst)</text>
+      <rect x="176" y="176" width="52" height="52" rx="4" fill="none" stroke="#e8951c" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="202" y="205" fill="#e8951c" font-family="Barlow Semi Condensed" font-size="10" text-anchor="middle">HEKI</text>
+      <rect x="176" y="352" width="52" height="52" rx="4" fill="none" stroke="#e8951c" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="202" y="376" fill="#e8951c" font-family="Barlow Semi Condensed" font-size="9.5" text-anchor="middle">MAXX</text>
+      <text x="202" y="388" fill="#e8951c" font-family="Barlow Semi Condensed" font-size="9.5" text-anchor="middle">FAN</text>
+    </svg>
+    <div class="legend">
+      <div><span class="swatch" style="background:#e8951c"></span> Nytt: takluckor</div>
+      <div><span class="swatch" style="background:#e8951c;border-radius:50%"></span> Hundens surröglor</div>
+      <div><span class="swatch" style="background:#26313c;border:1px solid #4a5866"></span> Möbel/zon</div>
+      <div><span class="swatch" style="background:none;border:1.4px dashed #5f7a8a"></span> Garage under säng</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><span class="num">B</span><h2>Tre kostnadsscenarier</h2>
+    <button id="tierBtn" class="tierbtn">Standard</button>
+  </div>
+  <div class="scen">
+    <div class="scard">
+      <div class="tagline">Allt själv</div>
+      <h3>DIY</h3>
+      <div class="amt" id="s-diy">–</div>
+      <div class="break">Bara material. ~200–400 tim eget arbete.</div>
+    </div>
+    <div class="scard pick">
+      <div class="pickflag">Din plan</div>
+      <div class="tagline">Riv + isolera själv</div>
+      <h3>Delvis proffs</h3>
+      <div class="amt" id="s-part">–</div>
+      <div class="break">Material + inköpt arbete på allt <b>utom</b> rivning &amp; isolering.</div>
+    </div>
+    <div class="scard">
+      <div class="tagline">Nyckelfärdigt</div>
+      <h3>Helt proffs</h3>
+      <div class="amt" id="s-pro">–</div>
+      <div class="break">Material + arbete på hela bygget.</div>
+    </div>
+  </div>
+  <div class="saveline" id="saveline">–</div>
+  <div class="disc">Exkl. basbil (~170 000–375 000 kr). Riktpriser är ungefärliga svenska marknadspriser 2026 — verifiera mot offert. Arbete räknat ~600 kr/tim inkl. moms. Vid <b>helt proffs</b> kan du hoppa över större delen av verktygsposten (~6 000 kr).</div>
+
+  <div class="progress-bar">
+    <div class="progress-inner">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="count" id="count">Inköpt 0 / 0</div>
+      <button class="print-btn" onclick="window.print()">Skriv ut</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>Schematisk ritning — mått är ungefärliga och ska verifieras mot fordonet. Tryck på rader för att bocka av inköp. "Skriv ut" sparar som PDF.</footer>
+</div>
+
+<script>
+// each category: material items (p) + labour = pro-labour cost for that block (kr). diy:true = you do it yourself.
+const data = [
+  {tag:"0", title:"Rivning & förberedelse", diy:true, labour:12000, items:[
+    {n:"Töm originalinnehåll", s:"panel, ev. golv, klädsel", q:"eget arbete", p:0},
+    {n:"Rostkontroll + behandling", s:"hjulhus, trösklar, dörrfalsar", q:"", p:800},
+    {n:"Rengöring & avfettning", s:"inför butyl/lim", q:"", p:300},
+  ]},
+  {tag:"1", title:"Isolering & tätning", diy:true, labour:30000, items:[
+    {n:"Ljud-/vibrationsdämp", s:"butylmatta på stora plåtytor", q:"~6 m²", p:1500},
+    {n:"Cellgummi / Armaflex", s:"19 mm mot kondens", q:"~15 m²", p:2500},
+    {n:"Skivisolering PIR/XPS", s:"golv & större fält", q:"~12 m²", p:1800},
+    {n:"Ullisolering", s:"Thinsulate/fårull i hålrum", q:"~10 m²", p:1500},
+    {n:"Ångspärr + aluminiumtejp", s:"tätning", q:"", p:600},
+    {n:"Primer + lim", s:"Sika 252 / kontaktlim", q:"", p:900},
+  ]},
+  {tag:"2", title:"Takluckor & fönster", labour:7000, items:[
+    {n:"MaxxFan Deluxe 40×40", s:"10 hastigheter, termostat, fjärr, öppen under färd · innerram tillkommer", q:"zon 2", p:5500, pp:7500, key:true},
+    {n:"Dometic Midi Heki 700×500", s:"mörkläggning + myggnät, 8,2 kg · adapterram Ducato bak + monteringssats", q:"zon 4", p:6500, pp:7500, key:true},
+    {n:"Sidofönster", s:"utställbart, vänster (arbetsplats)", q:"1–2", p:3000},
+    {n:"Ramar + tätning", s:"Sikaflex/Dekalin per lucka", q:"", p:800},
+  ]},
+  {tag:"3", title:"Elsystem (230V EU)", labour:27000,
+   note:"<b>Priser uppdaterade mot marknaden aug 2026</b> — se prisjämförelsen för källor. Batteriet är höjt till <b>Skanbatt HEAT Pro</b> med integrerad värmefolie: LiFePO4 får inte laddas under 0 °C, så utan värme står du utan laddning hela nordiska vintern. <b>Obs dubblett:</b> solcellspaketet inkluderar en MPPT — köp inte separat regulator också. Allt AC är 230V/50Hz, landström via blå CEE 16A, AC-centralen <b>måste ha jordfelsbrytare</b>. Kabel i mm² (Victron kräver 2×35 mm² till MultiPlus-II). Elpanel ovanför hjulhuset, förarsidan bak.",
+   items:[
+    {n:"Victron MultiPlus-II 12/3000 (230V)", s:"kombi: inverter + laddare + omkoppling · art. PMP122305010", q:"", p:12100, pp:14000, pm:"köp via Moory (prismatchar) el. SVB", key:true},
+    {n:"LiFePO4-batteri 300 Ah", s:"Skanbatt HEAT Pro — integrerad värmefolie, 200 A BMS, 35 kg", q:"", p:26500, pp:26500, pm:"nödvändigt för vinterladdning", key:true},
+    {n:"Solcellspaket 400 W + MPPT", s:"2× 200 W PERC + Victron MPPT — regulator ingår", q:"400 W", p:10000, pp:12000, pm:"Energilandet, nordanpassade paneler"},
+    {n:"DC-DC-laddare", s:"Victron Orion-Tr Smart 12/12-30 (från 180 A-generatorn)", q:"30 A", p:2200, pp:2600},
+    {n:"Class-T-huvudsäkring + hållare", s:"skyddar batterikabeln", q:"", p:900, key:true},
+    {n:"Batterifrånskiljare", s:"huvudbrytare 275 A", q:"", p:700},
+    {n:"Batterimonitor", s:"Victron SmartShunt 500 A", q:"", p:1400, pp:1500},
+    {n:"Positiv + negativ bussbar", s:"samlingsskena (Blue Sea)", q:"", p:800},
+    {n:"12 V DC-säkringspanel", s:"Blue Sea 5026, ~12 kretsar", q:"", p:1200},
+    {n:"AC-central m. jordfelsbrytare", s:"230V, RCBO/jfb + dvärgbrytare", q:"", p:2500, key:true},
+    {n:"Landströmsintag CEE blå 16 A", s:"EU-standard (ej TT-30)", q:"", p:800},
+    {n:"Grovkabel 2×35 mm² + kabelskor", s:"Victrons krav till MultiPlus-II · krympslang, jordskena", q:"70 mm²", p:3500, pp:4200},
+    {n:"12 V LED-belysning", s:"varmvit 3000K, dimbar", q:"~8 pkt", p:1500},
+    {n:"Uttag 230 V + USB-C", s:"arbetsplats & kök", q:"", p:1000, pp:1800},
+    {n:"Victron Cerbo GX + GX Touch 50", s:"central pekskärm — batteri, sol, värme, tankar i realtid", q:"", p:0, pp:5500, pm:"knyter ihop hela Victron-systemet"},
+  ]},
+  {tag:"4", title:"Vatten", labour:12000,
+   note:"Varmvattenberedaren <b>utgår</b> — det hydroniska systemet (block 5) ger varmvatten via värmeväxlare. Tankarna får en frostskyddsslinga i garaget.",
+   items:[
+    {n:"Friskvattentank", s:"med nivågivare, i garage + frostskyddsslinga", q:"100 L", p:1800},
+    {n:"Gråvattentank", s:"isolerad, avtappning", q:"40 L", p:1000},
+    {n:"Vattenpump", s:"12 V tryckstyrd (Shurflo) + ackum.", q:"", p:1500},
+    {n:"Slang, kopplingar, filter", s:"dricksvattengodkänt", q:"", p:1200, pp:2000, pm:"premiumpump Fiamma Aqua F / Shurflo Whisper"},
+  ]},
+  {tag:"5", title:"Värme — vätskeburen (vinterbruk)", labour:24000,
+   note:"<b>Hydroniskt system för riktig vinter.</b> Dieselpannan värmer glykol → golvslingor i bodelen + frostskyddsslinga förbi tankarna i garaget + varmvatten via växlare. Zonventiler gör att garaget kan stängas av. <b>Isolera hårt under slingorna</b> annars värmer du vägen. Vikt ca <b>+35–50 kg</b> fylld, golvhöjd <b>+20–30 mm</b>. Cirkulationspumpen drar 1–2 A kontinuerligt — lägg in den i energibudgeten.",
+   items:[
+    {n:"Vätskeburen dieselpanna", s:"Autoterm Flow 5D — komplett kit inkl. kontrollpanel, 42 W", q:"5 kW", p:16000, pp:22000, pm:"Webasto Thermo Top EVO 5 — Basic-kit", key:true},
+    {n:"Golvslingor + fördelare", s:"PEX-rör i bodelen, zonindelat", q:"", p:5000, key:true},
+    {n:"Aluminium-spridarplattor", s:"jämnar ut värmen under golvskivan", q:"", p:3000},
+    {n:"Frostskyddsslinga garage", s:"förbi färsk-/gråvattentank + ventil", q:"", p:2500, key:true},
+    {n:"Varmvattenväxlare + beredare", s:"ersätter separat varmvattenberedare", q:"", p:5000},
+    {n:"Cirkulationspump + expansionskärl", s:"12 V, glykolkrets", q:"", p:3000},
+    {n:"Glykol, rör, kopplingar, ventiler", s:"zonventiler + avluftning", q:"", p:3500},
+    {n:"Bränsleuttag / egen dieseltank", s:"insug & avgas", q:"", p:2000},
+    {n:"Termostat + styrning", s:"zonstyrning bodel/garage", q:"", p:2000},
+    {n:"Extra golvisolering under slingor", s:"XPS/PIR — kritiskt, annars värms vägen", q:"", p:2000, key:true},
+  ]},
+  {tag:"6", title:"Kök", labour:13000,
+   note:"Kombinerad kyl/frys vald. Med MultiPlus-II på <b>3000W</b> är brödrost + bryggare (+ liten mikro) samtidigt inget problem. Gasolhäll bildar fukt vid matlagning — i vinterbruk är MaxxFan över köket viktig för att inte kondens ska bygga upp.",
+   items:[
+    {n:"Kyl/frys Dometic CRX 110", s:"108 L m. frysfack, varvtalsreglerad kompressor · monteringsram tillkommer", q:"108 L", p:13500, pp:22000, pm:"Vitrifrigo DP2600i 230 L", key:true},
+    {n:"Gasolhäll 2 lågor", s:"tändsäkring per låga, glaslock", q:"", p:1500, pp:4500, pm:"Dometic MO 9722 — infälld glasyta"},
+    {n:"Diskho + blandare", s:"med handdusch, keramikpatron", q:"", p:1500, pp:3500, pm:"Reich Kama premiumblandare"},
+    {n:"Bänkskiva", s:"bambu/kompaktlaminat", q:"~1,6 m", p:1500, pp:3000, pm:"massiv ek / Fenix-laminat"},
+    {n:"Stänkskydd bakom häll/ho", s:"härdat glas / plåt", q:"", p:600, pp:1200},
+    {n:"Lådor & överskåp", s:"soft-close + färdspärrar", q:"", p:3000, pp:6000, pm:"Blum-beslag genomgående"},
+    {n:"Sopsortering", s:"utdragslåda, 2–3 fraktioner", q:"", p:600, pp:1200},
+  ]},
+  {tag:"7", title:"Vario-våtrum (skjutvägg)", labour:22000, items:[
+    {n:"Skjutvägg m. integrerat handfat", s:"på linjärskena = duschvägg", q:"", p:6000, pp:9000, pm:"måttbyggd i Fenix + rostfri skena", key:true},
+    {n:"Skena + lås (öppet/stängt)", s:"kraftig, tar sidokrafter", q:"", p:2500, pp:4000, pm:"industriell linjärskena m. dämpning", key:true},
+    {n:"Kassettoalett Thetford C263-CS", s:"ansluts till vattensystemet, elspolning, 17,5 L · skål vridbar 2×90° · PRISJÄMFÖR 6 300–11 400", q:"", p:6300, pp:11000, pm:"C263-S keramisk"},
+    {n:"Dusch-/hoblandare", s:"termostatblandare, jämn temp", q:"", p:1200, pp:2500, pm:"Reich / Dometic GECKO termostat"},
+    {n:"Tätskikt + våtrumspanel", s:"GRP/PVC runt hela facket", q:"", p:2500, pp:4500, pm:"sömlös GRP-inklädnad"},
+    {n:"Golvbrunn + duschtråg", s:"till gråvattentank", q:"", p:1000, pp:1800},
+    {n:"Spegel + fuktsäkert skåp", s:"över handfatet", q:"", p:800, pp:2000},
+    {n:"Duschdraperi / avskärmning", s:"skyddar toa & förvaring", q:"", p:500, pp:1000},
+    {n:"WC-detaljer", s:"TP-hållare (låst), krok, halkskydd", q:"", p:600, pp:1200},
+    {n:"Fuktsäker LED-belysning", s:"egen armatur i våtrummet", q:"", p:600, pp:1200},
+    {n:"12 V frånluftsfläkt", s:"i tak/vägg", q:"", p:800, pp:1500},
+  ]},
+  {tag:"8", title:"Säng & garage", labour:15000, items:[
+    {n:"Sängram + ribbotten", s:"tvär 140×187, ~115 cm höjd", q:"", p:3000},
+    {n:"Madrass", s:"ev. delad för garageåtkomst", q:"", p:3500},
+    {n:"Lyft-/klaffmekanism", s:"gasdämpare för sänglucka", q:"", p:1500},
+    {n:"Cykelhållare i garage", s:"Fiamma / väggfäste", q:"2 cyklar", p:1500},
+    {n:"Surröglor + surrband", s:"lastsäkring", q:"", p:800},
+    {n:"Garagebelysning 12 V", s:"LED-list m. brytare", q:"", p:500},
+  ]},
+  {tag:"9", title:"Hundsäkring", labour:2400, items:[
+    {n:"Surröglor i golv", s:"genombultade + spridarplatta", q:"2 st", p:500, key:true},
+    {n:"Crashtestad sele", s:"Sleepypod Clickit / Kleinmetall", q:"", p:1500, key:true},
+    {n:"Kort tjuderkoppel", s:"begränsar kast framåt", q:"", p:300},
+    {n:"Antiglid-/liggmatta", s:"på golvplatsen", q:"", p:600},
+  ]},
+  {tag:"10", title:"Möbler & inredning", labour:27000, items:[
+    {n:"Snurrplattor Scopema", s:"Ducato X250 · EJ kompatibel med elstolar — kontrollera först!", q:"2 st", p:6000, pp:7000, key:true},
+    {n:"Möbelplywood / poppel", s:"lättviktsskivor 12–15 mm", q:"~6 skivor", p:3600},
+    {n:"Väggpanel / tygklädsel", s:"tak & väggar", q:"~14 m²", p:2500},
+    {n:"Golvmaterial", s:"vinyl/klick, slitstark", q:"~9 m²", p:2500},
+    {n:"Beslag", s:"gångjärn, handtag, spärrar", q:"", p:2000},
+    {n:"Arbetsplats-skiva + konsol", s:"trippelskärm, fällbar", q:"", p:2000},
+  ]},
+  {tag:"11", title:"Gas & säkerhet", labour:5500, items:[
+    {n:"Truma DuoControl CS + flaskor", s:"auto-omkoppling, crashsensor · horisontell el. vertikal", q:"2 st", p:4000, pp:5000},
+    {n:"Truma gasfilter 9955073", s:"OBLIGATORISKT för garantin — skyddar regulatorn mot aerosoler", q:"", p:500, pp:500, key:true},
+    {n:"Utvändigt gasoluttag", s:"quick-connect på ytterväggen — grill på husets gasol", q:"", p:800, pp:1500},
+    {n:"Gasolgrill (flyttbar)", s:"förvaras surrad i garaget — aldrig inne", q:"", p:1200, pp:3000, pm:"Cadac / Weber Q"},
+    {n:"Gaslarm + CO-larm", s:"lågt resp. i boyta", q:"", p:1000, pp:1600},
+    {n:"Brandvarnare + släckare + filt", s:"pulver 2 kg", q:"", p:800},
+    {n:"Krockskydd/spärrar", s:"tunga komponenter fastsatta", q:"", p:500},
+    {n:"Första hjälpen + triangel", s:"lagkrav", q:"", p:400},
+  ]},
+  {tag:"12", title:"Vinteranpassning", labour:9000,
+   note:"Med riktig vinter blir <b>kondens</b> ett större problem än isolering. Fukten söker sig till varje kall punkt. Takluckor, fönster och infästningar är de värsta köldbryggorna — bryt dem, annars droppar det där.",
+   items:[
+    {n:"Köldbrytande ramar takluckor/fönster", s:"trä/plast mellan plåt och lucka", q:"", p:2000, key:true},
+    {n:"Termogardiner / isolerpanel förarhytt", s:"hytten är den största värmeläckan", q:"", p:3000, key:true},
+    {n:"Isolerade luckor & inspektionsöppningar", s:"garageluckor, servicelucka", q:"", p:1500},
+    {n:"Hygrometer + avfuktning", s:"håll koll på RH — kondensvarning", q:"", p:600},
+    {n:"Isolering runt tankar & rör", s:"utöver frostskyddsslingan", q:"", p:1500},
+    {n:"Vinterdäck / snökedjor", s:"lagkrav vintertid", q:"", p:8000},
+  ]},
+  {tag:"13", title:"Genomföringar, luckor & lock", labour:8000,
+   note:"<b>Ta upp genomföringarna medan väggarna är öppna</b> — i efterhand är de ett elände. Varje hål i durk/yttervägg måste tätas mot vatten och rost: gummigenomföring, Sikaflex och rostskydda snittkanten. Borra <b>aldrig</b> i chassibalk eller bränsleledning — kolla underredet först.",
+   items:[
+    {n:"Servicelucka toalett (utvändig)", s:"för kassetten, på toans sida", q:"", p:1500, pp:2500, pm:"Thetford/Dometic servicelucka", key:true},
+    {n:"Avluftning toalettkassett", s:"annars lukt — ofta bortglömd", q:"", p:400},
+    {n:"Färskvatten påfyllningslucka", s:"utvändig hals + lucka, låsbar", q:"", p:800, pp:1500},
+    {n:"Gråvattenutlopp + kran", s:"under golvet, lågpunkt", q:"", p:600},
+    {n:"Tankavluftningar", s:"färsk- + gråvatten", q:"", p:400},
+    {n:"Dräneringshål gasolskåp", s:"lagkrav — läcka ut under bilen", q:"", p:300, key:true},
+    {n:"Gasolskåpslucka + ventilation", s:"utvändig åtkomst till flaskorna", q:"", p:1200, pp:2000},
+    {n:"Avgasgenomföring durk", s:"dieselpanna — värmeisolerad hylsa", q:"", p:800, key:true},
+    {n:"Förbränningsluft in + bränslegenomföring", s:"pannan", q:"", p:600},
+    {n:"El-genomföringar", s:"landström CEE, solkabel tak, ev. 12V ute", q:"", p:900},
+    {n:"Antenn-/routergenomföring tak", s:"mobilt internet för trading", q:"", p:600, pp:1500, pm:"takantenn 4G/5G + router"},
+    {n:"Tätningsmaterial", s:"Sikaflex, gummigenomföringar, rostskydd snittkant", q:"", p:1500},
+    {n:"Inspektions-/servicelucka golv", s:"åtkomst till tankar/pump", q:"", p:600},
+  ]},
+
+  {tag:"T", title:"Verktyg & förbruk", diy:true, labour:0, items:[
+    {n:"Sticksåg, borr, mutterdragare", s:"grundverktyg", q:"", p:3000},
+    {n:"Hålsåg-set", s:"luckor & genomföringar", q:"", p:800},
+    {n:"Nitpistol + popnitar", s:"plåtinfästningar", q:"", p:600},
+    {n:"Multimeter + krympslang", s:"elarbete", q:"", p:500},
+    {n:"Fogmassa, skruv, U-lister", s:"löpande förbruk", q:"", p:1500},
+  ]},
+];
+
+const kr = n => n.toLocaleString('sv-SE') + ' kr';
+const list = document.getElementById('list');
+let PREMIUM = false;
+let total = 0;
+
+const priceOf = it => (PREMIUM && it.pp!=null) ? it.pp : it.p;
+
+function render(){
+  list.innerHTML = '';
+  total = 0;
+  let matSum = 0, labourAll = 0, labourNonDiy = 0, diyLabourSaved = 0;
+
+  data.forEach(cat=>{
+    const subtotal = cat.items.reduce((a,i)=>a+priceOf(i),0);
+    matSum += subtotal;
+    labourAll += cat.labour;
+    if(!cat.diy) labourNonDiy += cat.labour; else diyLabourSaved += cat.labour;
+
+    const box = document.createElement('div');
+    box.className = 'cat' + (cat.diy?' diy':'');
+    const head = document.createElement('div');
+    head.className='cat-head';
+    const right = cat.diy
+      ? `<span class="diybadge">Du gör själv</span><span class="money"><b>${kr(subtotal)}</b> material${cat.labour?`<br><span class="lab">sparar ${kr(cat.labour)} arbete</span>`:''}</span>`
+      : `<span class="money"><b>${kr(subtotal)}</b> material<br><span class="lab">+ ${kr(cat.labour)} proffsarbete</span></span>`;
+    head.innerHTML = `<span class="tag">${cat.tag}</span><h3>${cat.title}</h3>${right}`;
+    box.appendChild(head);
+    const ul = document.createElement('ul');
+    cat.items.forEach(it=>{
+      total++;
+      const li = document.createElement('li');
+      li.className = 'item' + (it.key?' key':'');
+      const prem = PREMIUM && it.pm ? ` · <span style="color:#a5620b">${it.pm}</span>` : '';
+      const subline = (it.q ? `${it.s} · ${it.q}` : it.s) + prem;
+      const p = priceOf(it);
+      li.innerHTML = `<span class="box"></span><span class="txt"><span class="name">${it.n}</span><span class="ssub">${subline}</span></span><span class="price">${p? kr(p):'—'}</span>`;
+      li.addEventListener('click',()=>{ li.classList.toggle('done'); prog(); });
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if(cat.note){
+      const nd = document.createElement('div');
+      nd.className = 'catnote';
+      nd.innerHTML = `<span class="ic">⚡ TIPS</span><span>${cat.note}</span>`;
+      box.appendChild(nd);
+    }
+    list.appendChild(box);
+  });
+
+  document.getElementById('s-diy').textContent  = kr(matSum);
+  document.getElementById('s-part').textContent = kr(matSum + labourNonDiy);
+  document.getElementById('s-pro').textContent  = kr(matSum + labourAll);
+  document.getElementById('saveline').innerHTML =
+    `Genom att <b>riva &amp; isolera själv</b> kapar du ca <b>${kr(diyLabourSaved)}</b> i arbetskostnad mot helt proffs — och gör resten av bygget ${kr(matSum + labourNonDiy)} istället för ${kr(matSum + labourAll)}.`;
+  prog();
+}
+
+function prog(){
+  const done = document.querySelectorAll('li.done').length;
+  document.getElementById('count').textContent = `Inköpt ${done} / ${total}`;
+  document.getElementById('fill').style.width = (total? done/total*100:0)+'%';
+}
+
+const tierBtn = document.getElementById('tierBtn');
+tierBtn.addEventListener('click', ()=>{
+  PREMIUM = !PREMIUM;
+  tierBtn.textContent = PREMIUM ? 'Premium ✓' : 'Standard';
+  tierBtn.classList.toggle('on', PREMIUM);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

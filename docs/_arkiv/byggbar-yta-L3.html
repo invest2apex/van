@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ducato L3H3 — byggbar yta</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--steel:#5f7a8a;--green:#3f8f6b;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.5;padding:0 0 60px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:24px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(23px,5vw,34px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:640px}
+  .board{background:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(27,35,45,.18)}
+  .board .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap;gap:6px}
+  .board .cap span{font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#8fa0ab}
+  .board .cap b{font-family:"Barlow Semi Condensed",sans-serif;color:var(--amber);letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+  svg{display:block;width:100%;height:auto;background:#f6f4ef}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .stat .k{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .stat .v{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:24px;color:var(--ink);line-height:1.1;margin-top:3px}
+  .stat .n{font-size:11.5px;color:var(--muted)}
+  .note{background:#fbe9cd;border:1px solid #f0d5a6;border-radius:10px;padding:13px 16px;margin-top:16px;font-size:13.5px;color:#7a4f0d}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}.board{box-shadow:none;border:1px solid #999}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Fiat Ducato L3H3 · 2021+</div>
+  <h1>Byggbar yta — enkel skiss</h1>
+  <div class="sub">Vy uppifrån. Råmått mot färdig yta efter isolering och panel. Allt i mm.</div>
+</div></header>
+
+<div class="wrap">
+<div class="board">
+  <div class="cap"><span>Planvy · lastutrymme bakom hytt</span><b>Fram vänster · bak höger</b></div>
+
+  <svg viewBox="0 0 980 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Byggbar yta i Ducato L3H3 uppifrån">
+    <defs>
+      <marker id="a1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,4 L8,1 L8,7 z" fill="#5f7a8a"/></marker>
+      <marker id="a2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M8,4 L0,1 L0,7 z" fill="#5f7a8a"/></marker>
+    </defs>
+
+    <!-- outer plate (raw) -->
+    <path d="M120 70 q-8 130 0 320 h700 v-320 q-40 -6 -120 -6 h-460 q-70 0 -120 6 z" fill="#212b36"/>
+    <!-- cab hint -->
+    <path d="M120 70 q-40 4 -60 20 q-30 40 -30 120 v20 q0 100 30 140 q20 16 60 20 z" fill="#2b3641" stroke="#3f4a55" stroke-width="1.5"/>
+    <text x="70" y="215" fill="#7d8a94" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" transform="rotate(-90 70 215)">HYTT</text>
+    <!-- cab seats -->
+    <rect x="46" y="120" width="34" height="34" rx="6" fill="none" stroke="#7b8b98" stroke-width="1.4"/>
+    <rect x="46" y="256" width="34" height="34" rx="6" fill="none" stroke="#7b8b98" stroke-width="1.4"/>
+
+    <!-- buildable area (finished) -->
+    <rect x="135" y="95" width="685" height="270" rx="4" fill="#33414d" stroke="#e8951c" stroke-width="2.5" stroke-dasharray="9 5"/>
+    <text x="477" y="145" fill="#f0b968" font-family="Barlow Semi Condensed" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="1">BYGGBAR YTA (efter isolering)</text>
+    <text x="477" y="168" fill="#c9a468" font-family="Inter" font-size="12" text-anchor="middle">3 705 mm lång · 1 780 mm bred · 2 045 mm hög</text>
+
+    <!-- wheel wells -->
+    <rect x="360" y="95" width="150" height="46" fill="#4a5560" stroke="#5f6b76" stroke-width="1.3"/>
+    <text x="435" y="123" fill="#aeb9c1" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">HJULHUS</text>
+    <rect x="360" y="319" width="150" height="46" fill="#4a5560" stroke="#5f6b76" stroke-width="1.3"/>
+    <text x="435" y="347" fill="#aeb9c1" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">HJULHUS</text>
+    <!-- between-wheel arrows -->
+    <line x1="435" y1="230" x2="435" y2="141" stroke="#9aa39a" stroke-width="1" marker-end="url(#a1)"/>
+    <line x1="435" y1="230" x2="435" y2="319" stroke="#9aa39a" stroke-width="1" marker-end="url(#a1)"/>
+    <text x="477" y="234" fill="#aeb9c1" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">1 420 mellan hjulhusen</text>
+
+    <!-- doors -->
+    <rect x="135" y="360" width="250" height="8" fill="#e8951c" opacity="0.55"/>
+    <text x="260" y="352" fill="#f0b968" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">SKJUTDÖRR (höger sida) 1 250 mm</text>
+    <rect x="812" y="150" width="8" height="160" fill="#e8951c" opacity="0.55"/>
+    <text x="800" y="230" fill="#f0b968" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle" transform="rotate(90 800 230)">BAKDÖRRAR 1 562</text>
+
+    <!-- ===== DIMENSIONS ===== -->
+    <!-- length -->
+    <line x1="135" y1="410" x2="820" y2="410" stroke="#5f7a8a" stroke-width="1.3" marker-start="url(#a2)" marker-end="url(#a1)"/>
+    <text x="477" y="428" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="14" text-anchor="middle">3 705 mm — lastlängd bakom hytt</text>
+    <!-- width -->
+    <line x1="870" y1="95" x2="870" y2="365" stroke="#5f7a8a" stroke-width="1.3" marker-start="url(#a2)" marker-end="url(#a1)"/>
+    <text x="888" y="230" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="14" text-anchor="middle" transform="rotate(90 888 230)">1 780 bred</text>
+    <!-- raw width note -->
+    <text x="477" y="88" fill="#7d8a94" font-family="Inter" font-size="10.5" text-anchor="middle">bar plåt 1 870 · bakdörrsöppning 1 562</text>
+
+    <!-- scale -->
+    <line x1="620" y1="440" x2="820" y2="440" stroke="#1b232d" stroke-width="2"/>
+    <line x1="620" y1="434" x2="620" y2="446" stroke="#1b232d" stroke-width="2"/>
+    <line x1="720" y1="436" x2="720" y2="444" stroke="#1b232d" stroke-width="1.5"/>
+    <line x1="820" y1="434" x2="820" y2="446" stroke="#1b232d" stroke-width="2"/>
+    <text x="720" y="456" fill="#1b232d" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="middle">0 — 500 — 1000 mm</text>
+  </svg>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="k">Längd</div><div class="v">3 705</div><div class="n">mm bakom hytt</div></div>
+  <div class="stat"><div class="k">Bredd</div><div class="v">1 780</div><div class="n">mm efter panel (plåt 1 870)</div></div>
+  <div class="stat"><div class="k">Höjd</div><div class="v">2 045</div><div class="n">mm efter golv + tak</div></div>
+  <div class="stat"><div class="k">Mellan hjulhus</div><div class="v">1 420</div><div class="n">mm på golvnivå</div></div>
+</div>
+
+<div class="note">
+  <b>Två mått som styr allt:</b> bredden på <b>1 780 mm</b> efter panel gör att en tvärsäng för 187 cm inte får plats utan en flare (utbuktning) i sidan. Och <b>1 420 mm mellan hjulhusen</b> är den verkliga golvbredden lågt ner — allt som ska stå på durken (garage, tankar, cyklar) måste förhålla sig till den, inte till 1 780.
+</div>
+
+<div class="foot">Enkel principskiss. Råmått för Ducato L3H3 2021+; verifiera mot registreringsbevis och mät i bilen före bygge. Panelavdrag ~45 mm/sida är ett antagande — tunnare isolering ger något mer bredd.</div>
+</div>
+</body>
+</html>

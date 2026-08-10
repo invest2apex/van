@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lastfördelning &amp; komponentregister</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--red:#c8372d;--green:#3f8f6b;--blue:#2f6fb0;}
+  *{box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.55;margin:0;padding:0 0 70px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:26px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(24px,5vw,36px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:680px}
+
+  h2{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:20px;color:var(--ink);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:11px;height:11px;border-radius:3px;background:var(--amber);flex:none}
+
+  /* axle result panel */
+  .axles{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+  @media(min-width:640px){.axles{grid-template-columns:1fr 1fr 1fr}}
+  .ax{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px}
+  .ax .lbl{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ax .val{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:30px;line-height:1;margin:4px 0}
+  .ax .max{font-size:12px;color:var(--muted)}
+  .bar{height:9px;background:#dadfd8;border-radius:20px;overflow:hidden;margin-top:9px}
+  .bar span{display:block;height:100%;border-radius:20px;transition:.25s}
+  .ax.ok{border-color:var(--green)} .ax.ok .val{color:var(--green)} .ax.ok .bar span{background:var(--green)}
+  .ax.warn{border-color:var(--amber)} .ax.warn .val{color:#a5620b} .ax.warn .bar span{background:var(--amber)}
+  .ax.over{border-color:var(--red)} .ax.over .val{color:var(--red)} .ax.over .bar span{background:var(--red)}
+
+  .sidepanel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .sp-head{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:11px 16px;background:#f5f6f3;border-bottom:1px solid var(--line)}
+  .sp-body{padding:16px}
+  .sp-cols{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .sp-col{text-align:center;flex:1 1 90px}
+  .sp-col .lbl{font-family:"Barlow Semi Condensed",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .sp-col .num{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:24px;color:var(--ink)}
+  .sp-col.mid .val{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:28px}
+  .sp-col.mid .val.good{color:var(--green)} .sp-col.mid .val.mid{color:var(--amber)} .sp-col.mid .val.bad{color:var(--red)}
+  .sp-col .which{font-size:11.5px;color:var(--muted)}
+  .balance{position:relative;height:26px;margin:14px 0 8px}
+  .balline{position:absolute;top:11px;left:0;right:0;height:4px;background:linear-gradient(90deg,#c8372d,#dadfd8 35%,#3f8f6b 50%,#dadfd8 65%,#c8372d);border-radius:20px}
+  .balmark{position:absolute;top:3px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:.25s;left:50%}
+  .balance .bl,.balance .br{position:absolute;top:2px;font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;color:var(--muted)}
+  .balance .bl{left:0} .balance .br{right:0}
+  .sp-foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+  .sp-foot b{font-family:"Barlow Semi Condensed",sans-serif;color:var(--ink)}
+  .board{background:var(--ink);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .board .cap{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-family:"Barlow Semi Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#8fa0ab}
+  svg{display:block;width:100%;height:auto;background:#f7f5f0}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;margin-bottom:10px}
+  th{font-family:"Barlow Semi Condensed",sans-serif;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:9px 10px;background:#f5f6f3;border-bottom:1px solid var(--line);color:var(--muted)}
+  th.n,td.n{text-align:right}
+  td{padding:7px 10px;border-bottom:1px solid #f0f1ee;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  tr.grp td{background:#f5f6f3;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.04em}
+  tr.tot td{background:var(--ink);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:14px}
+  td.n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap}
+  input[type=number]{width:68px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:13px;text-align:right}
+  input[type=number]:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+  .rear{color:var(--red);font-weight:600}
+  .front{color:var(--blue);font-weight:600}
+
+  .note{border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13.5px}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .note.warn{background:#fbe4e1;border:1px solid #e6b5ae;color:#8e241c}
+  .note.good{background:#e0efe7;border:1px solid #bfe0cd;color:#245c42}
+  .note.amber{background:#fbe9cd;border:1px solid #f0d5a6;color:#7a4f0d}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}table,.note,.ax{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Konstruktionsunderlag · Rev A</div>
+  <h1>Lastfördelning &amp; komponentregister</h1>
+  <div class="sub">Varje komponent med vikt, mått och placering — och vad det gör med axeltrycken. Ändra vikt eller läge i tabellen så räknas allt om direkt.</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="axles">
+  <div class="ax" id="axF"><div class="lbl">Framaxel</div><div class="val" id="vF">–</div><div class="max">max 2 100 kg</div><div class="bar"><span id="bF"></span></div></div>
+  <div class="ax" id="axR"><div class="lbl">Bakaxel</div><div class="val" id="vR">–</div><div class="max">max 2 400 kg</div><div class="bar"><span id="bR"></span></div></div>
+  <div class="ax" id="axT"><div class="lbl">Totalvikt</div><div class="val" id="vT">–</div><div class="max">max 4 250 kg</div><div class="bar"><span id="bT"></span></div></div>
+</div>
+
+<div class="sidepanel">
+  <div class="sp-head">Sidofördelning — vänster mot höger</div>
+  <div class="sp-body">
+    <div class="sp-cols">
+      <div class="sp-col"><div class="lbl">Vänster (förarsida)</div><div class="num" id="sideL">–</div></div>
+      <div class="sp-col mid"><div class="lbl">Skillnad</div><div class="val good" id="sideD">–</div><div class="which" id="sideWhich">–</div></div>
+      <div class="sp-col"><div class="lbl">Höger (skjutdörr)</div><div class="num" id="sideR">–</div></div>
+    </div>
+    <div class="balance"><div class="balline"></div><div class="balmark" id="balMark"></div>
+      <span class="bl">V</span><span class="br">H</span></div>
+    <div class="sp-foot">
+      Tyngdpunkt i sidled: <b id="cogY">–</b> från mittlinjen · Tyngdpunktshöjd: <b id="cogZ">–</b> över durk
+    </div>
+  </div>
+</div>
+
+<div class="board">
+  <div class="cap">Viktfördelning längs bilen · axlar och tyngdpunkt</div>
+  <svg viewBox="0 0 1120 260" xmlns="http://www.w3.org/2000/svg">
+    <!-- ground -->
+    <line x1="60" y1="200" x2="1080" y2="200" stroke="#1b232d" stroke-width="2.5"/>
+    <!-- body: front axle x=0mm at px150, rear axle 4035mm at px830, rear end 5270mm at px1038 -->
+    <path d="M100 200 L100 90 Q100 66 128 66 L1038 66 L1038 200 Z" fill="#e7e4dc" stroke="#8b98a3" stroke-width="1.6"/>
+    <!-- cab divider at 1200mm -->
+    <line x1="352" y1="66" x2="352" y2="200" stroke="#a7b0b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="226" y="88" fill="#7d8a94" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">HYTT</text>
+    <!-- wheels -->
+    <circle cx="150" cy="200" r="26" fill="#3d4954"/><circle cx="150" cy="200" r="11" fill="#8b98a3"/>
+    <circle cx="830" cy="200" r="26" fill="#3d4954"/><circle cx="830" cy="200" r="11" fill="#8b98a3"/>
+    <text x="150" y="248" fill="#2f6fb0" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" font-weight="700">FRAMAXEL</text>
+    <text x="830" y="248" fill="#c8372d" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" font-weight="700">BAKAXEL</text>
+    <!-- wheelbase dim -->
+    <line x1="150" y1="228" x2="830" y2="228" stroke="#5f7a8a" stroke-width="1"/>
+    <text x="490" y="222" fill="#5f7a8a" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">hjulbas 4 035</text>
+    <!-- overhang -->
+    <line x1="830" y1="228" x2="1038" y2="228" stroke="#c8372d" stroke-width="1"/>
+    <text x="934" y="222" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle">överhäng 1 235</text>
+    <!-- component markers drawn by JS -->
+    <g id="marks"></g>
+    <!-- CoG -->
+    <g id="cog">
+      <polygon points="0,-10 8,4 -8,4" fill="#e8951c"/>
+      <text y="-16" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" font-weight="700">TP</text>
+    </g>
+  </svg>
+</div>
+
+<div class="note amber">
+  <b>Så läser du tabellen.</b> <b>Längd X</b> är avståndet i mm från <b>framaxeln</b>. <b>Sida Y</b> är avstånd från mittlinjen — <b>negativt = vänster</b> (förarsida), positivt = höger (skjutdörrssida). <b>Höjd Z</b> är över durk. Hytten börjar vid 0, lastutrymmet vid 1 200, bakaxeln sitter på 4 035 och bakdörrarna vid 5 270. Allt med läge <span class="rear">över 4 035</span> sitter <b>bakom bakaxeln</b> och lyfter framaxeln — det är där lastfördelningen blir känslig. Ändra siffrorna för att testa hur en flytt påverkar axeltrycken.
+</div>
+
+<h2><span class="dot"></span>Komponentregister</h2>
+<div id="tblwrap"></div>
+
+<div class="note good">
+  <b>Sidobalansen ser bra ut — men designen är inte klar.</b> Med nuvarande plan väger höger sida ~64 kg mer än vänster, och tyngdpunkten hamnar bara ~7 mm från mittlinjen. Det är väl inom det acceptabla; <b>under 50 kg skillnad märks inte, över 100 kg börjar synas</b> i hur bilen står och beter sig i kurvor. Köket (kyl + häll + bänk) är tyngst på höger sida, våtrum och el balanserar på vänster.
+</div>
+
+<div class="note amber">
+  <b>Tre reglage om sidobalansen glider iväg när designen färdigställs:</b>
+  <ol style="margin:8px 0 0 18px">
+    <li><b>Vattentankarna</b> — 100 kg är den största enskilda vikten och ligger nu centrerad (Y=0). Flyttar du den 300 mm åt ena hållet motsvarar det ~30 kg obalans. Enklaste justerskruven som finns.</li>
+    <li><b>Gasolskåpet</b> (35 kg) står nu höger — kan flyttas.</li>
+    <li><b>Cyklarna</b> (30 kg) kan skjutas i sidled i garaget.</li>
+  </ol>
+</div>
+
+<div class="note warn">
+  <b>Tyngdpunktshöjden är det som faktiskt spelar roll i en hög bil.</b> Nu ligger den på ~610 mm över durk, vilket är lågt och bra — batteriet, tankarna och pannan sitter alla i golvnivå. De poster som drar uppåt är <b>solpanelerna (20 kg på 2 150 mm)</b> och takluckorna. Det är oundvikligt, men det är också skälet att inte lägga tunga saker i överskåp: 20 kg i ett skåp på 1 600 mm höjd påverkar krängningen mer än 60 kg i garagegolvet.
+</div>
+
+<div class="note warn">
+  <b>Axelvärdena måste verifieras.</b> 2 100 / 2 400 kg är arbetsvärden för Ducato Maxi. <b>Läs av de verkliga siffrorna på registreringsbeviset</b> när bilen är hemma — summan av axeltrycken är dessutom ofta högre än totalvikten, vilket betyder att du kan slå i en axelgräns långt innan totalvikten är nådd. Väg bilen <b>axel för axel</b> på fordonsvåg när bygget är klart.
+</div>
+
+<div class="foot">
+  Vikter är uppskattningar från datablad och erfarenhet; mått från tillverkarnas specifikationer där de finns. Lägen är arbetsvärden utifrån planlösningen och ska justeras när möbelritningarna är klara. Beräkningen antar punktlaster — i verkligheten är möbler utspridda, men felet är litet för planeringsändamål.
+</div>
+</div>
+
+<script>
+const WB = 4035;      // hjulbas mm
+const MAXF = 2100, MAXR = 2400, MAXT = 4250;
+const KERB_F = 1450, KERB_R = 850;   // tjänstevikt fördelad (arbetsvärde, tom bil ~2300 kg)
+
+const data = [
+ {g:"Fordon (tjänstevikt)"},
+ {n:"Tom bil L4H3 Maxi", w:2300, d:"—", x:null, fixed:true, note:"fördelning ~1 450 fram / 850 bak"},
+
+ {g:"Stomme &amp; inredning"},
+ {n:"Isolering (butyl, cellgummi, PIR, ull)", w:45, d:"—", x:3200, y:0, z:1000},
+ {n:"Golvuppbyggnad + golvmaterial", w:50, d:"—", x:3200, y:0, z:30},
+ {n:"Väggpanel, tak, klädsel", w:40, d:"—", x:3200, y:0, z:1300},
+ {n:"Köksmöbler + bänk", w:55, d:"~2 100 × 600", x:2600, y:600, z:500},
+ {n:"Våtrum m. skjutvägg", w:45, d:"~900 × 800", x:2700, y:-600, z:900},
+ {n:"Sängram + ribbotten", w:30, d:"1 950 × 1 600", x:4470, y:0, z:1120},
+ {n:"Madrass", w:25, d:"1 950 × 1 600", x:4470, y:0, z:1220},
+ {n:"Snurrplattor 2 st", w:20, d:"—", x:600, y:0, z:400},
+ {n:"Arbetsplats + skärmar", w:25, d:"~1 500 × 600", x:1700, y:-500, z:800},
+
+ {g:"El — vänster vägg"},
+ {n:"LiFePO4 300 Ah (Skanbatt HEAT)", w:35, d:"520 × 269 × 221", x:4700, y:-750, z:110},
+ {n:"MultiPlus-II 12/3000", w:19, d:"275 × 506 × 147", x:4600, y:-800, z:650},
+ {n:"Solpaneler 400 W + fästen", w:20, d:"2× 1 050 × 1 300", x:3200, y:0, z:2150, hi:true},
+ {n:"MPPT, Orion, shunt, bussbarrar", w:4, d:"—", x:4600, y:-800, z:700},
+ {n:"Kabel (grovkabel väger)", w:15, d:"—", x:3800, y:-400, z:300},
+
+ {g:"Värme — vätskeburen"},
+ {n:"Dieselpanna Autoterm Flow 5D", w:12, d:"~360 × 150 × 220", x:3900, y:-700, z:150},
+ {n:"Golvslingor + spridarplattor", w:20, d:"—", x:3000, y:0, z:25},
+ {n:"Glykol i systemet", w:12, d:"10–12 L", x:3400, y:0, z:100},
+ {n:"Pump, expansionskärl, växlare", w:10, d:"—", x:3900, y:-700, z:250},
+
+ {g:"Vatten (fyllt)"},
+ {n:"Färskvatten 100 L", w:100, d:"tank ~800 × 400 × 350", x:3900, y:0, z:200, hot:true},
+ {n:"Gråvatten 40 L", w:40, d:"tank ~600 × 350 × 250", x:3700, y:400, z:180},
+ {n:"Tankar, pump, rör (tomvikt)", w:18, d:"—", x:3800, y:200, z:200},
+
+ {g:"Kök &amp; våtrum — höger/vänster"},
+ {n:"Kyl/frys Dometic CRX 110", w:32, d:"525 × 1 245 × 570", x:2400, y:700, z:700},
+ {n:"Gasolhäll + diskho + bänkskiva", w:25, d:"—", x:2800, y:750, z:900},
+ {n:"Kassettoalett C263-CS (fylld)", w:26, d:"750 × 417 × 603", x:2700, y:-650, z:250},
+ {n:"MaxxFan + Midi Heki + fönster", w:25, d:"400×400 / 700×500", x:3400, y:0, z:2100, hi:true},
+
+ {g:"Gasol"},
+ {n:"Gasolflaskor 2 st (fyllda) + skåp", w:35, d:"skåp ~600 × 400", x:3600, y:600, z:200},
+
+ {g:"Last &amp; personer"},
+ {n:"2 cyklar (framhjul av)", w:30, d:"~1 050 × 900 h", x:4700, y:300, z:450, hot:true},
+ {n:"Skidor + utrustning", w:20, d:"—", x:4400, y:300, z:300},
+ {n:"Kläder, mat, verktyg, husgeråd", w:50, d:"—", x:3400, y:0, z:700},
+ {n:"Vinterkit (termogardiner m.m.)", w:15, d:"—", x:2000, y:0, z:1200},
+ {n:"Förare + passagerare", w:160, d:"—", x:600, y:0, z:700},
+ {n:"Hund", w:25, d:"—", x:2000, y:0, z:100},
+];
+
+function calc(){
+  let totW=0, momX=0, momY=0, momZ=0, kerb=0, leftW=0, rightW=0;
+  data.forEach(r=>{
+    if(r.g || r.w==null) return;
+    if(r.fixed){ kerb = r.w; return; }
+    const w=+r.w;
+    totW += w; momX += w*(+r.x); momY += w*(+r.y||0); momZ += w*(+r.z||0);
+    if((+r.y||0) < -50) leftW += w; else if((+r.y||0) > 50) rightW += w;
+  });
+  const loadR = momX/WB, loadF = totW - loadR;
+  return {
+    F: KERB_F+loadF, R: KERB_R+loadR, T: kerb+totW, totW,
+    cogX: totW?momX/totW:0, cogY: totW?momY/totW:0, cogZ: totW?momZ/totW:0,
+    leftW, rightW, diff: rightW-leftW
+  };
+}
+
+function setAx(id,barId,boxId,val,max){
+  document.getElementById(id).textContent = Math.round(val).toLocaleString('sv-SE')+' kg';
+  document.getElementById(barId).style.width = Math.min(100,val/max*100)+'%';
+  document.getElementById(boxId).className = 'ax ' + (val>max?'over':val>max*0.92?'warn':'ok');
+}
+
+function updateSide(c){
+  const d = Math.abs(c.diff);
+  document.getElementById('sideL').textContent = Math.round(c.leftW)+' kg';
+  document.getElementById('sideR').textContent = Math.round(c.rightW)+' kg';
+  document.getElementById('sideD').textContent = (c.diff>=0?'+':'−')+Math.round(d)+' kg';
+  document.getElementById('sideD').className = 'val ' + (d>80?'bad':d>40?'mid':'good');
+  document.getElementById('sideWhich').textContent = d<10?'i balans':(c.diff>0?'tyngre höger':'tyngre vänster');
+  document.getElementById('cogY').textContent = Math.round(c.cogY)+' mm';
+  document.getElementById('cogZ').textContent = Math.round(c.cogZ)+' mm';
+  // balance bar: -300..+300 mm cogY mapped
+  const pos = Math.max(-100,Math.min(100, c.cogY/3));
+  document.getElementById('balMark').style.left = (50+pos/2)+'%';
+}
+
+const px = mm => 150 + mm*0.1685;
+function drawMarks(){
+  let g='';
+  data.forEach(r=>{ if(r.g||r.fixed||r.w==null) return;
+    const hh=Math.min(60,4+r.w*0.45);
+    const col = r.x>WB ? '#c8372d' : (r.hi ? '#e8951c' : '#5f7a8a');
+    g+=`<rect x="${px(r.x)-3}" y="${196-hh}" width="6" height="${hh}" fill="${col}" opacity=".65"/>`;});
+  document.getElementById('marks').innerHTML=g;
+}
+
+function render(){
+  const rows=[];
+  rows.push('<table><tr><th>Komponent</th><th>Mått (mm)</th><th class="n">Vikt</th><th class="n">Längd X</th><th class="n">Sida Y</th><th class="n">Höjd Z</th><th class="n">→F</th><th class="n">→B</th></tr>');
+  data.forEach((r,i)=>{
+    if(r.g){ rows.push(`<tr class="grp"><td colspan="8">${r.g}</td></tr>`); return; }
+    if(r.fixed){ rows.push(`<tr><td>${r.n}<br><span style="font-size:11px;color:#68727c">${r.note}</span></td><td>${r.d}</td><td class="n">${r.w}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n front">${KERB_F}</td><td class="n rear">${KERB_R}</td></tr>`); return; }
+    const toR=r.w*r.x/WB, toF=r.w-toR;
+    const hot = r.hot?' style="background:#fdf6ec"':(r.hi?' style="background:#fdf4e6"':'');
+    rows.push(`<tr${hot}><td>${r.n}</td><td style="font-size:11.5px;color:#68727c">${r.d}</td>`+
+      `<td class="n"><input type="number" value="${r.w}" data-i="${i}" data-k="w"></td>`+
+      `<td class="n"><input type="number" value="${r.x}" data-i="${i}" data-k="x" step="50"></td>`+
+      `<td class="n"><input type="number" value="${r.y}" data-i="${i}" data-k="y" step="50"></td>`+
+      `<td class="n"><input type="number" value="${r.z}" data-i="${i}" data-k="z" step="50"></td>`+
+      `<td class="n front">${Math.round(toF)}</td><td class="n rear">${Math.round(toR)}</td></tr>`);
+  });
+  const c=calc();
+  rows.push(`<tr class="tot"><td colspan="2">SUMMA BYGGE + LAST</td><td class="n">${c.totW}</td><td class="n">${Math.round(c.cogX)}</td><td class="n">${Math.round(c.cogY)}</td><td class="n">${Math.round(c.cogZ)}</td><td class="n">${Math.round(c.F-KERB_F)}</td><td class="n">${Math.round(c.R-KERB_R)}</td></tr>`);
+  rows.push('</table>');
+  document.getElementById('tblwrap').innerHTML=rows.join('');
+  setAx('vF','bF','axF',c.F,MAXF); setAx('vR','bR','axR',c.R,MAXR); setAx('vT','bT','axT',c.T,MAXT);
+  updateSide(c); drawMarks();
+  document.getElementById('cog').setAttribute('transform',`translate(${px(c.cogX)},60)`);
+}
+
+document.addEventListener('input', e=>{
+  if(!e.target.matches('input[type=number]')) return;
+  const i=+e.target.dataset.i, k=e.target.dataset.k;
+  data[i][k]=+e.target.value||0;
+  const c=calc();
+  setAx('vF','bF','axF',c.F,MAXF); setAx('vR','bR','axR',c.R,MAXR); setAx('vT','bT','axT',c.T,MAXT);
+  updateSide(c); drawMarks();
+  document.getElementById('cog').setAttribute('transform',`translate(${px(c.cogX)},60)`);
+  const tr=e.target.closest('tr'), r=data[i];
+  const toR=r.w*r.x/WB;
+  tr.children[6].textContent=Math.round(r.w-toR);
+  tr.children[7].textContent=Math.round(toR);
+});
+
+render();
+</script>
+</body>
+</html>

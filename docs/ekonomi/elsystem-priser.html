@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elsystem — prisjämförelse</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1b232d;--paper:#eceee9;--card:#fff;--line:#d3d8d1;--muted:#68727c;--amber:#e8951c;--red:#c8372d;--green:#3f8f6b;}
+  *{box-sizing:border-box}
+  body{font-family:"Inter",system-ui,sans-serif;background:var(--paper);color:#222a30;line-height:1.55;margin:0;padding:0 0 70px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+  header{background:var(--ink);color:#eef1ee;padding:26px 0 20px;border-bottom:3px solid var(--amber);margin-bottom:20px}
+  .eyebrow{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(24px,5vw,36px);margin:4px 0 8px;line-height:1.05}
+  .sub{font-size:14px;color:#9fb0bc;max-width:660px}
+
+  h2{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:20px;color:var(--ink);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .dot{width:11px;height:11px;border-radius:3px;background:var(--amber);flex:none}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13.5px;margin-bottom:10px}
+  th{font-family:"Barlow Semi Condensed",sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:10px 13px;background:#f5f6f3;border-bottom:1px solid var(--line);color:var(--muted)}
+  th.n,td.n{text-align:right}
+  td{padding:9px 13px;border-bottom:1px solid #f0f1ee;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr.best td{background:#eaf5ef}
+  tr.tot td{background:var(--ink);color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:15px}
+  td.n{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;white-space:nowrap}
+  .tag{font-family:"Barlow Semi Condensed",sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:20px;color:#fff;white-space:nowrap}
+  .tag.rec{background:var(--green)}
+  .tag.warn{background:var(--red)}
+  .tag.se{background:#5f7a8a}
+  .tag.de{background:#8a5a2b}
+
+  .note{border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13.5px}
+  .note b{font-family:"Barlow Semi Condensed",sans-serif}
+  .note.warn{background:#fbe4e1;border:1px solid #e6b5ae;color:#8e241c}
+  .note.good{background:#e0efe7;border:1px solid #bfe0cd;color:#245c42}
+  .note.amber{background:#fbe9cd;border:1px solid #f0d5a6;color:#7a4f0d}
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  @media print{body{background:#fff}table,.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Inköpsunderlag · augusti 2026</div>
+  <h1>Elsystem — prisjämförelse</h1>
+  <div class="sub">Marknadsgenomgång av komponenterna i elblocket. Priser är ungefärliga och ändras — kontrollera mot handlarens sida innan beställning.</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="note warn">
+  <b>Valutakurserna är approximativa</b> (EUR ≈ 11 kr, USD ≈ 9,5 kr, NOK ≈ 0,95 kr). Tyska priser inkluderar tysk moms — vid köp som privatperson inom EU betalar du säljarlandets moms, ingen ytterligare tull. Räkna in frakt på tunga varor.
+</div>
+
+<h2><span class="dot"></span>Batteriet — störst prisspridning</h2>
+
+<table>
+  <tr><th>Alternativ</th><th>Detaljer</th><th class="n">Pris</th><th class="n"></th></tr>
+  <tr><td><b>Victron Smart LiFePO4 300 Ah</b></td><td>Kräver <b>externt BMS</b> (VE.Bus BMS) som extra kostnad</td><td class="n">≈45 000 kr</td><td class="n"><span class="tag warn">Dyrast</span></td></tr>
+  <tr class="best"><td><b>Skanbatt Lithium HEAT Pro 300 Ah</b></td><td>200 A BMS, <b>integrerad värmefolie</b>, 520×269×221 mm, 35 kg</td><td class="n">≈26 500 kr</td><td class="n"><span class="tag rec">Rekommenderas</span></td></tr>
+  <tr><td><b>Creabest 300 Ah</b></td><td>ECE R10-certifierad, Bluetooth, inbyggt BMS, metallhölje, 24 mån garanti</td><td class="n">≈13–16 000 kr</td><td class="n"><span class="tag rec">Prisvärt</span></td></tr>
+  <tr><td>BatteryGO 304 Ah</td><td>—</td><td class="n">≈18 000 kr</td><td class="n"></td></tr>
+  <tr><td>Generiskt Amazon 300 Ah</td><td>Okänt ursprung</td><td class="n">≈11 000 kr</td><td class="n"><span class="tag warn">Risk</span></td></tr>
+</table>
+
+<div class="note warn">
+  <b>Varning om lågprisbatterier.</b> Erfarna byggare i Husbilsklubben pekar på att lågpris-LFP ofta innehåller <b>begagnade degraderade celler med ojämn kapacitet</b>, samt låg kvalitet på kablar, kopplingar och lödningar — BMS:et brukar dock vara okej. Maxbelastar man ett sådant batteri finns risk för skador. Med en MultiPlus-II på 3 000 W kommer du att dra upp mot 250 A ur banken, så det här är inte platsen att spara.
+</div>
+
+<div class="note good">
+  <b>Varför Skanbatt HEAT Pro trots högre pris:</b> den <b>integrerade värmefolien</b> är exakt vad ditt vinterbruk kräver. Ett LiFePO4 får inte laddas under 0 °C — utan värme står du utan laddning hela den nordiska vintern, precis när du behöver den som mest. Creabest är prisvärt men saknar värmefunktion i standardutförandet. Skillnaden mot Victron är ~18 000 kr, och Victron kräver dessutom externt BMS.
+</div>
+
+<h2><span class="dot"></span>Victron-enheterna</h2>
+
+<table>
+  <tr><th>Komponent</th><th>Handlare</th><th class="n">Pris</th><th class="n"></th></tr>
+  <tr><td rowspan="2"><b>MultiPlus-II 12/3000/120-32 230V</b><br><span style="color:#68727c;font-size:12px">art. PMP122305010</span></td>
+      <td>SVB (Tyskland)</td><td class="n">1 099,95 € ≈ <b>12 100 kr</b></td><td class="n"><span class="tag de">DE</span></td></tr>
+  <tr class="best"><td>Sunlux.se · Erlandsons Brygga · Moory.se</td><td class="n">jämför — <b>Moory prismatchar</b></td><td class="n"><span class="tag se">SE</span></td></tr>
+  <tr><td><b>SmartSolar MPPT 100/50</b></td><td>Flera; listpris ~228 USD</td><td class="n">≈2 000–2 400 kr</td><td class="n"></td></tr>
+  <tr><td><b>Orion-Tr Smart 12/12-30</b></td><td>eBay.de 169,85 € · svenska handlare</td><td class="n">≈1 870–2 600 kr</td><td class="n"><span class="tag de">DE billigast</span></td></tr>
+  <tr><td><b>SmartShunt 500 A</b></td><td>Flera</td><td class="n">≈1 200–1 500 kr</td><td class="n"></td></tr>
+</table>
+
+<div class="note amber">
+  <b>Moory.se har prisgaranti</b> som matchar alla butiker i hela världen, även i efterhand inom 14 dagar. Det gör dem värda att kolla först: du kan köpa svenskt (enkel retur, svensk garanti, ingen fraktrisk) och ändå få tyskt pris. De erbjuder dessutom 365 dagars öppet köp.
+</div>
+
+<h2><span class="dot"></span>Solceller</h2>
+
+<table>
+  <tr><th>Paket</th><th>Innehåll</th><th class="n">Pris</th><th class="n"></th></tr>
+  <tr class="best"><td><b>Energilandet 400 W</b></td><td>2× 200 W PERC (Black on Black) + <b>Victron MPPT 100/30</b>, borrfri montering, för -40 → +80 °C</td><td class="n">≈9–11 000 kr</td><td class="n"><span class="tag rec">Passar bäst</span></td></tr>
+  <tr><td>Husvagn-Svensson 400 W</td><td>2× 200 W mono + 30 A MPPT</td><td class="n">10 727 kr</td><td class="n"></td></tr>
+  <tr><td>Sunlux 200 W HJT bifacial</td><td>Bifacial, kompakt — bra där ytan är knapp</td><td class="n">—</td><td class="n"></td></tr>
+  <tr><td>Solorder 300 W</td><td>1× 300 W mono + 30 A MPPT</td><td class="n">5 230 kr</td><td class="n"></td></tr>
+  <tr><td>Energilandet 200 W</td><td>1× 200 W PERC + Victron MPPT 75/15</td><td class="n">4 195 kr</td><td class="n"></td></tr>
+</table>
+
+<div class="note amber">
+  <b>Obs — MPPT-dubblett.</b> Solcellspaketen inkluderar oftast en regulator. Köper du Energilandets 400 W-paket får du en <b>MPPT 100/30</b> på köpet, och då behöver du inte den separata 100/50:an i bygglistan. 400 W mot en 100/30 är inom kapaciteten. Vill du gå upp mot 550 W behöver du 100/50 — köp då paketet utan regulator om möjligt, eller sälj den överblivna.
+</div>
+
+<h2><span class="dot"></span>Övriga komponenter</h2>
+
+<table>
+  <tr><th>Komponent</th><th>Kommentar</th><th class="n">Riktpris</th></tr>
+  <tr><td>Class-T-säkring 300 A + hållare</td><td>Marina butiker: SeaSea, Watski, Erlandsons</td><td class="n">≈900 kr</td></tr>
+  <tr><td>Batterifrånskiljare 275 A</td><td>Huvudbrytare</td><td class="n">≈700 kr</td></tr>
+  <tr><td>Bussbarrar + · −</td><td>Blue Sea eller motsvarande</td><td class="n">≈800 kr</td></tr>
+  <tr><td>DC-säkringspanel Blue Sea 5026</td><td>12 kretsar</td><td class="n">≈1 200 kr</td></tr>
+  <tr><td>AC-central m. jordfelsbrytare</td><td><b>Elgrossist</b> — Elektroskandia, Ahlsell, Rexel</td><td class="n">≈2 500 kr</td></tr>
+  <tr><td>Landströmsintag CEE blå 16 A</td><td>Husbilstillbehör eller elgrossist</td><td class="n">≈800 kr</td></tr>
+  <tr><td>Grovkabel 2×35 mm² + kabelskor</td><td><b>Victron rekommenderar 2×35 mm² (=70 mm²)</b> till MultiPlus-II</td><td class="n">≈3 500 kr</td></tr>
+  <tr><td>12 V LED-belysning</td><td>~8 punkter, varmvit dimbar</td><td class="n">≈1 500 kr</td></tr>
+  <tr><td>Uttag 230 V + USB-C</td><td></td><td class="n">≈1 000 kr</td></tr>
+</table>
+
+<h2><span class="dot"></span>Sammanställning</h2>
+
+<table>
+  <tr><th>Post</th><th class="n">Budget</th><th class="n">Prisvärt</th><th class="n">Premium</th></tr>
+  <tr><td>Batteri 300 Ah</td><td class="n">13 000<br><span style="font-size:11px;color:#68727c">Creabest</span></td><td class="n">26 500<br><span style="font-size:11px;color:#68727c">Skanbatt HEAT</span></td><td class="n">45 000<br><span style="font-size:11px;color:#68727c">Victron + BMS</span></td></tr>
+  <tr><td>MultiPlus-II 12/3000</td><td class="n">12 100</td><td class="n">12 100</td><td class="n">14 000</td></tr>
+  <tr><td>Solcellspaket 400 W m. MPPT</td><td class="n">9 000</td><td class="n">10 000</td><td class="n">12 000</td></tr>
+  <tr><td>Orion-Tr 12/12-30</td><td class="n">1 870</td><td class="n">2 200</td><td class="n">2 600</td></tr>
+  <tr><td>SmartShunt 500 A</td><td class="n">1 200</td><td class="n">1 400</td><td class="n">1 500</td></tr>
+  <tr><td>Säkringar, brytare, bussbarrar, DC-panel</td><td class="n">3 600</td><td class="n">3 600</td><td class="n">4 500</td></tr>
+  <tr><td>AC-central, CEE-intag</td><td class="n">3 300</td><td class="n">3 300</td><td class="n">4 000</td></tr>
+  <tr><td>Kabel, kabelskor, belysning, uttag</td><td class="n">6 000</td><td class="n">6 000</td><td class="n">7 500</td></tr>
+  <tr><td>Cerbo GX + GX Touch 50</td><td class="n">—</td><td class="n">—</td><td class="n">5 500</td></tr>
+  <tr class="tot"><td>ELSYSTEM TOTALT</td><td class="n">≈50 000 kr</td><td class="n">≈65 000 kr</td><td class="n">≈96 600 kr</td></tr>
+</table>
+
+<div class="note good">
+  <b>Bygglistans arbetsvärde var ≈54 000 kr</b> — vilket ligger mellan Budget och Prisvärt. Väljer du Skanbatt HEAT Pro (rätt för vinterbruk) landar du snarare på <b>≈65 000 kr</b>, alltså ~11 000 kr mer än budgeterat. Det är värt att justera i bygglistan, eftersom värmefunktionen i batteriet inte är en lyx i ditt fall utan en förutsättning för vinterladdning.
+</div>
+
+<h2><span class="dot"></span>Var köpa — sammanfattning</h2>
+
+<table>
+  <tr><th>Vad</th><th>Var</th><th>Varför</th></tr>
+  <tr><td>Victron-enheterna</td><td>Moory.se (prismatchar) eller SVB/eBay.de</td><td>Moory ger tyskt pris med svensk garanti och retur</td></tr>
+  <tr><td>Batteriet</td><td>Batterigiganten (Skanbatt) eller Creabest.se</td><td>Tungt — undvik lång frakt. Creabest levererar från tyskt lager</td></tr>
+  <tr><td>Solcellspaket</td><td>Energilandet</td><td>Nordanpassade PERC-paneler, Victron-regulator, borrfri montering</td></tr>
+  <tr><td>230V-materiel</td><td>Elektroskandia, Ahlsell, Rexel</td><td>Elektrikern känner igen märkena och kan stå för installationen</td></tr>
+  <tr><td>Säkringar, bussbarrar, kabel</td><td>SeaSea, Watski, Erlandsons Brygga</td><td>Marina butiker har bäst sortiment på 12 V-tillbehör</td></tr>
+</table>
+
+<div class="note warn">
+  <b>Stäm av med elektrikerkompisen innan du beställer 230V-delarna.</b> Vissa vill använda komponenter de själva valt för att kunna stå för installationskontrollen. Det är billigare att fråga först än att köpa fel.
+</div>
+
+<div class="foot">
+  Priser insamlade augusti 2026 från publika handlarsidor och forum. Valutakurser approximativa. Kontrollera aktuellt pris och lagerstatus innan beställning — prisspridningen på litiumbatterier är stor och rörlig. Jämför gärna på PriceRunner eller Prisjakt innan köp.
+</div>
+</div>
+</body>
+</html>
