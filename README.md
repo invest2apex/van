@@ -30,13 +30,14 @@ Körkort: B taget före 1996 → räcker för över 3,5 ton, ingen C1 krävs.
 
 | Dokument | Rev | Innehåll |
 |---|---|---|
-| [`docs/struktur/strukturkarta.html`](docs/struktur/strukturkarta.html) | C | Bärande struktur, höjdnivåer, sidor, tak, golv, hjulhus, regler ur Fiats påbyggarmanual, mätprotokoll |
-| [`docs/el/elschema-eu.html`](docs/el/elschema-eu.html) | A | Elsystem 230V/50Hz, Victron, 300 Ah, EU-kabelfärger |
-| [`docs/ekonomi/bygglista.html`](docs/ekonomi/bygglista.html) | B | 108 poster i 15 block, Standard/Premium-växling |
+| [`docs/struktur/strukturkarta.html`](docs/struktur/strukturkarta.html) | D | Bärande struktur, höjdnivåer, sidor, tak, golv, hjulhus, regler ur Fiats påbyggarmanual, mätprotokoll |
+| [`docs/planlosning/planlosning.html`](docs/planlosning/planlosning.html) | A | Planvy, garaget uppifrån och vänster vägg i skala. Höjd tvärsäng, mått, beslut och kända konflikter |
+| [`docs/el/elschema-eu.html`](docs/el/elschema-eu.html) | B | Elsystem 230V/50Hz, Victron, 300 Ah, EU-kabelfärger |
+| [`docs/ekonomi/bygglista.html`](docs/ekonomi/bygglista.html) | C | 108 poster i 15 block, Standard/Premium-växling |
 | [`docs/ekonomi/totalkostnad.html`](docs/ekonomi/totalkostnad.html) | B | Fem scenarier, bil + bygge |
 | [`docs/ekonomi/lastfordelning.html`](docs/ekonomi/lastfordelning.html) | A | **Komponentregister** — vikt, mått och läge per komponent + interaktiv axeltrycksberäkning |
 | [`docs/ekonomi/viktbudget.html`](docs/ekonomi/viktbudget.html) | B | Komponentvikter mot chassits maxlast (översikt) — vikterna synkade mot komponentregistret |
-| [`docs/ekonomi/elsystem-priser.html`](docs/ekonomi/elsystem-priser.html) | A | Marknadspriser på elkomponenter, var man köper |
+| [`docs/ekonomi/elsystem-priser.html`](docs/ekonomi/elsystem-priser.html) | B | Marknadspriser på elkomponenter, var man köper |
 | [`docs/ekonomi/storkomponenter-priser.html`](docs/ekonomi/storkomponenter-priser.html) | A | Marknadspriser: kyl/frys, snurrstolar, luckor, våtrum, värme, gasol |
 
 ### Arkiv
@@ -58,8 +59,17 @@ Se [`matningar/matprotokoll.md`](matningar/matprotokoll.md). Tolv mått måste t
 
 **Kritiskt:** stolplägen på vänster sida. Flarens urtag är 1 295 mm brett — med nuvarande arbetsvärden skulle det skära genom en stolpe. Mät innan beställning.
 
+### Planlösning
+
+- [ ] Sängbotten på 1 100 mm — bekräfta
+- [ ] Passagen mellan våtrum och kök blir bara ≈380 mm (ARBETSVÄRDE) — tejpa upp i bilen
+- [ ] Dieselpannans läge — får inte plats bredvid tankarna
+- [ ] Antal skärmar — ritningen har tre, viktbudgeten räknar med två
+- [ ] Soleffekt — beslutet är 450–550 W, priserna och elschemat räknar med 300–400 W
+
 ### Att bekräfta med leverantör/myndighet
 
+- [ ] Elpaket med montering — kan det anpassas till vår specifikation, och ingår installationsintyg? (Wildernesswheels, se `elsystem-priser.html`)
 - [ ] Uppvärmd framruta — finns den på fordon 9260466? (Kögler)
 - [ ] CoC-dokumentation för 4 250 kg — medföljer eller beställs separat? (Kögler)
 - [ ] Momsläge för lagerbil som "nytt transportmedel" (Skatteverket)
@@ -77,7 +87,12 @@ Se [`matningar/matprotokoll.md`](matningar/matprotokoll.md). Tolv mått måste t
 | Värme | Vätskeburen dieselvärme med golvslingor + frostskyddsslinga i garaget |
 | El | Victron MultiPlus-II 12/3000, 300 Ah LiFePO4, 230V EU |
 | AC | Nej — nordiska somrar motiverar inte vikt och takyta |
-| Bädd | Tvärsäng med flare på förarsidan, garage under |
+| Bädd | Höjd tvärsäng längst bak, 1 600 mm djup, ≈1 950 mm liggyta med flare på förarsidan (ARBETSVÄRDE) |
+| Sängbotten | 1 100 mm över durk — väntar på slutlig bekräftelse |
+| Garage | Bakre 1 100 mm för två cyklar (framhjul av), avdelare, främre 500 mm för tankar och lådor som nås framifrån |
+| Elpanel | Vänster vägg i garaget, ovanför hjulhuset. Batteriet på golvet |
+| Arbetsplats | Fram till vänster, tre fällbara skärmar, vridbara stolar |
+| Bilens utrustning | Vit lack, enkelt passagerarsäte, Traktion+, allsäsongsdäck, reservhjul, ingen dragkrok |
 | Våtrum | Vario-våtrum med skjutvägg, vänster sida |
 | Kök | Höger sida runt skjutdörren, uppfällbar bänkflik |
 | Takluckor | MaxxFan över köket (zon 2), Heki över sängen (zon 4) |
@@ -115,7 +130,7 @@ docs/
 ├── index.html          startsida med länkar
 ├── struktur/           strukturkarta (bärande delar, mått, regler)
 ├── el/                 elsystem
-├── planlosning/        planlösning (ritas om efter mätning)
+├── planlosning/        planlösning och garage (uppdateras efter mätning)
 ├── ekonomi/            bygglista, kostnad, vikt
 └── _arkiv/             föråldrat, används ej
 matningar/              mätprotokoll att fylla i

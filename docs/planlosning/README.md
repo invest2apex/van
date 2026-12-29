@@ -1,5 +1,7 @@
 # Planlösning
 
-Ritas om efter mätsessionen — se `matningar/matprotokoll.md`.
+[`planlosning.html`](planlosning.html) (Rev A) visar planvy, garaget uppifrån och vänster vägg i skala.
 
-Nuvarande utkast ligger i `docs/_arkiv/planlosning-utkast.html` (skjutdörren på fel sida).
+Mått med ≈ är arbetsvärden. Uppdatera ritningen när `matningar/matprotokoll.md` är ifylld.
+
+Det gamla utkastet i `docs/_arkiv/planlosning-utkast.html` har skjutdörren på fel sida och ska inte användas.
