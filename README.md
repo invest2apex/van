@@ -61,7 +61,6 @@ Se [`matningar/matprotokoll.md`](matningar/matprotokoll.md). Tolv mått måste t
 
 ### Planlösning
 
-- [ ] Sängbotten på 1 100 mm — bekräfta
 - [ ] Passagen mellan våtrum och kök blir bara ≈380 mm (ARBETSVÄRDE) — tejpa upp i bilen
 - [ ] Dieselpannans läge — får inte plats bredvid tankarna
 - [ ] Antal skärmar — ritningen har tre, viktbudgeten räknar med två
@@ -88,7 +87,7 @@ Se [`matningar/matprotokoll.md`](matningar/matprotokoll.md). Tolv mått måste t
 | El | Victron MultiPlus-II 12/3000, 300 Ah LiFePO4, 230V EU |
 | AC | Nej — nordiska somrar motiverar inte vikt och takyta |
 | Bädd | Höjd tvärsäng längst bak, 1 600 mm djup, ≈1 950 mm liggyta med flare på förarsidan (ARBETSVÄRDE) |
-| Sängbotten | 1 100 mm över durk — väntar på slutlig bekräftelse |
+| Sängbotten | 1 100 mm över durk (bekräftat 2026-12-29) |
 | Garage | Bakre 1 100 mm för två cyklar (framhjul av), avdelare, främre 500 mm för tankar och lådor som nås framifrån |
 | Elpanel | Vänster vägg i garaget, ovanför hjulhuset. Batteriet på golvet |
 | Arbetsplats | Fram till vänster, tre fällbara skärmar, vridbara stolar |
