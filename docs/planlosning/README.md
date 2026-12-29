@@ -1,6 +1,6 @@
 # Planlösning
 
-[`planlosning.html`](planlosning.html) (Rev A) visar planvy, garaget uppifrån och vänster vägg i skala.
+[`planlosning.html`](planlosning.html) (Rev B) visar planvy, garaget uppifrån och vänster vägg i skala.
 
 Mått med ≈ är arbetsvärden. Uppdatera ritningen när `matningar/matprotokoll.md` är ifylld.
 

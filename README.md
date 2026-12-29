@@ -30,8 +30,8 @@ Körkort: B taget före 1996 → räcker för över 3,5 ton, ingen C1 krävs.
 
 | Dokument | Rev | Innehåll |
 |---|---|---|
-| [`docs/struktur/strukturkarta.html`](docs/struktur/strukturkarta.html) | D | Bärande struktur, höjdnivåer, sidor, tak, golv, hjulhus, regler ur Fiats påbyggarmanual, mätprotokoll |
-| [`docs/planlosning/planlosning.html`](docs/planlosning/planlosning.html) | A | Planvy, garaget uppifrån och vänster vägg i skala. Höjd tvärsäng, mått, beslut och kända konflikter |
+| [`docs/struktur/strukturkarta.html`](docs/struktur/strukturkarta.html) | E | Bärande struktur, höjdnivåer, sidor, tak, golv, hjulhus, regler ur Fiats påbyggarmanual, mätprotokoll |
+| [`docs/planlosning/planlosning.html`](docs/planlosning/planlosning.html) | B | Planvy, garaget uppifrån och vänster vägg i skala. Höjd tvärsäng, mått, beslut och kända konflikter |
 | [`docs/el/elschema-eu.html`](docs/el/elschema-eu.html) | B | Elsystem 230V/50Hz, Victron, 300 Ah, EU-kabelfärger |
 | [`docs/ekonomi/bygglista.html`](docs/ekonomi/bygglista.html) | C | 108 poster i 15 block, Standard/Premium-växling |
 | [`docs/ekonomi/totalkostnad.html`](docs/ekonomi/totalkostnad.html) | B | Fem scenarier, bil + bygge |
