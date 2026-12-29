@@ -21,7 +21,7 @@ docs/                   publiceras via GitHub Pages
 ├── index.html          startsida, länkar till alla dokument
 ├── struktur/           strukturkarta — bärande delar, mått, regler ur Fiats manual
 ├── el/                 elschema 230V/50Hz, Victron, EU-kabelfärger
-├── planlosning/        planlösning (bara README ännu — ritas efter mätning)
+├── planlosning/        planlösning och garage i skala (uppdateras efter mätning)
 ├── ekonomi/            bygglista, totalkostnad, lastfördelning, viktbudget, prisunderlag
 ├── _arkiv/             föråldrade dokument — läs, men ändra och återanvänd inte
 └── .nojekyll           krävs, se nedan
@@ -89,7 +89,8 @@ Exempel som gäller idag:
 | Komponentvikter | `viktbudget.html` och `lastfordelning.html` (samma poster, olika vy) |
 | Kostnadsscenarier (748/777/962 tkr) | `totalkostnad.html`, `index.html`, `README.md` |
 | Elsystemets specifikation (MultiPlus-II 12/3000, 300 Ah) | `elschema-eu`, `bygglista`, `elsystem-priser`, `lastfordelning`, `viktbudget`, `totalkostnad`, `index.html`, `README.md` |
-| Strukturmått (stolplägen, hjulhus, invändig bredd) | `strukturkarta.html`, `matprotokoll.md`, `fiat-manual-noteringar.md` |
+| Sängmått och sängbottens höjd | `planlosning.html`, `bygglista.html`, `README.md` |
+| Strukturmått (stolplägen, hjulhus, invändig bredd) | `strukturkarta.html`, `planlosning.html`, `matprotokoll.md`, `fiat-manual-noteringar.md` |
 
 Rutin vid varje måttändring: `grep -r "<gamla värdet>" docs matningar kallor README.md`,
 uppdatera alla träffar utom de i `docs/_arkiv/`, och kontrollera att summeringar

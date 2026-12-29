@@ -45,7 +45,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <div class="eyebrow">Konstruktionsunderlag · Rev C</div>
+  <div class="eyebrow">Konstruktionsunderlag · Rev D</div>
   <h1>Strukturkarta — komplett</h1>
   <div class="sub">Bärande struktur, mått och regler för Fiat Ducato skåp — sidor, tak, golv, hjulhus och håltagning i ett dokument. Underlag för alla ritningar i projektet.</div><div style="font-size:12px;color:#8fa0ab;margin-top:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:9px">Källa: <b>Fiat Professional — Converters Manual, Ducato (2017)</b>, kap. 2 "Bodywork and Chassis". Ersätter tidigare separata strukturkartor för vänster och höger sida (Rev A).</div>
 </div></header>
@@ -53,7 +53,7 @@
 <div class="wrap">
 
 <div class="note warn">
-  <b>Läs detta först — en viktig begränsning.</b> Fiats manual märker tak- och golvritningarna <i>"strictly for information only"</i> och ger <b>inga utsatta mått</b> på ribbdelning, facklägen eller balkavstånd. Det som är bekräftat nedan är hämtat ur måttsatta ritningar; resten är rimliga arbetsvärden märkta <span class="est">ARBETSVÄRDE</span> som du måste ersätta med egna mätningar innan något kapas. Mätprotokollet längst ner är gjort för att skrivas ut och fyllas i.
+  <b>Läs detta först — en viktig begränsning.</b> Fiats manual märker tak- och golvritningarna <i>"strictly for information only"</i> och ger <b>inga utsatta mått</b> på ribbdelning, facklägen eller balkavstånd. Takräckesfästena är däremot måttsatta för L4H3 (avsn. 2.40). Det som är bekräftat nedan är hämtat ur måttsatta ritningar; resten är rimliga arbetsvärden märkta <span class="est">ARBETSVÄRDE</span> som du måste ersätta med egna mätningar innan något kapas. Mätprotokollet längst ner är gjort för att skrivas ut och fyllas i.
 </div>
 
 <h2 class="sec"><span class="n">1</span>Höjdreferens — sidans nivåer</h2>
@@ -292,6 +292,7 @@
     <li><b>Inget fack räcker</b> → flaren måste ha ram runt om som kopplas till originalstolpar och längsgående balkar enligt avsn. 2.46, alternativt väljs en kortare flare</li>
     <li><b>Stolpavståndet är större på L4</b> än mina arbetsvärden — fullt möjligt, L4 har längre fack än den medellånga bilen manualens ritning visar</li>
   </ul>
+  <p style="margin-top:8px"><b>Fiats sidoritning talar för en stolpe i vägen.</b> På den medellånga bilen i avsnitt 2.33 är det 1 214 mm mellan de två lastförankringarna runt bakhjulet, och en stolpe står ungefär mitt emellan dem. Ritningen visar inte L4, så exakta lägen måste mätas, men räkna med att flaren behöver förstärkningsram tills mätningen visar något annat.</p>
   <p style="margin-top:8px">Punkt 4 och 5 i mätprotokollet avgör vilket. <b>Mät innan du beställer flaren.</b></p>
 </div>
 
@@ -484,8 +485,8 @@
     <!-- side rails -->
     <rect x="140" y="120" width="825" height="48" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
     <rect x="140" y="451" width="825" height="48" fill="#c3ccd3" stroke="#8b98a3" stroke-width="1.2"/>
-    <text x="552" y="149" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">TAKRAIL VÄNSTER (förarsida)</text>
-    <text x="552" y="480" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">TAKRAIL HÖGER (skjutdörrssida)</text>
+    <text x="340" y="149" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">TAKRAIL VÄNSTER (förarsida)</text>
+    <text x="340" y="480" fill="#3f4a55" font-family="Barlow Semi Condensed" font-size="11" text-anchor="middle" letter-spacing="1">TAKRAIL HÖGER (skjutdörrssida)</text>
 
     <!-- longitudinal corrugations -->
     <g stroke="#cfccc3" stroke-width="1.4">
@@ -498,16 +499,16 @@
       <line x1="152" y1="434" x2="953" y2="434"/>
     </g>
 
-    <!-- transverse ribs at pillar positions -->
-    <g fill="#8b98a3" stroke="#5f6b76" stroke-width="1.2">
+    <!-- transverse ribs: GISSADE lägen, inte manualdata -->
+    <g fill="#e3e0d8" stroke="#8b98a3" stroke-width="1.4" stroke-dasharray="5 4">
       <rect x="366" y="168" width="14" height="283"/>
       <rect x="599" y="168" width="14" height="283"/>
       <rect x="802" y="168" width="14" height="283"/>
     </g>
-    <g font-family="Barlow Semi Condensed" font-size="9.5" fill="#fff" text-anchor="middle">
-      <text x="373" y="315" transform="rotate(-90 373 315)">RIBBA</text>
-      <text x="606" y="315" transform="rotate(-90 606 315)">RIBBA</text>
-      <text x="809" y="315" transform="rotate(-90 809 315)">RIBBA</text>
+    <g font-family="Barlow Semi Condensed" font-size="9.5" fill="#a5620b" text-anchor="middle">
+      <text x="376" y="315" transform="rotate(-90 376 315)">RIBBA? ARBETSVÄRDE</text>
+      <text x="609" y="315" transform="rotate(-90 609 315)">RIBBA? ARBETSVÄRDE</text>
+      <text x="812" y="315" transform="rotate(-90 812 315)">RIBBA? ARBETSVÄRDE</text>
     </g>
 
     <!-- free zones -->
@@ -563,13 +564,22 @@
     <line x1="964" y1="380" x2="953" y2="380" stroke="#c8372d" stroke-width="2"/>
     <text x="893" y="396" fill="#8e241c" font-family="Inter" font-size="9" text-anchor="middle">endast ≈35 mm marginal per sida</text>
 
-    <!-- roof rack attachment points at rib positions -->
-    <g fill="#e8951c">
-      <circle cx="373" cy="144" r="6"/><circle cx="606" cy="144" r="6"/><circle cx="809" cy="144" r="6"/>
-      <circle cx="373" cy="475" r="6"/><circle cx="606" cy="475" r="6"/><circle cx="809" cy="475" r="6"/>
+    <!-- roof rack attachment points, L4H3 (XLH3): manualens avsn. 2.40.
+         1 392,8 / +1 619,7 / +509,0 / +716 / +576 mm från framhjulets centrum.
+         Avstånden är manualdata. Läget i lastutrymmet förutsätter att det börjar 1 200 mm bakom framaxeln (ARBETSVÄRDE). -->
+    <g stroke="#3f8f6b" stroke-width="1" stroke-dasharray="3 3"><line x1="179" y1="92" x2="179" y2="152"/><line x1="507" y1="92" x2="507" y2="152"/><line x1="611" y1="92" x2="611" y2="152"/><line x1="756" y1="92" x2="756" y2="152"/><line x1="872" y1="92" x2="872" y2="152"/></g>
+    <g fill="#3f8f6b">
+      <circle cx="179" cy="158" r="6"/><circle cx="507" cy="158" r="6"/><circle cx="611" cy="158" r="6"/><circle cx="756" cy="158" r="6"/><circle cx="872" cy="158" r="6"/>
+      <circle cx="179" cy="461" r="6"/><circle cx="507" cy="461" r="6"/><circle cx="611" cy="461" r="6"/><circle cx="756" cy="461" r="6"/><circle cx="872" cy="461" r="6"/>
     </g>
-    <text x="1000" y="148" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10">← TAKRÄCKESFÄSTEN</text>
-    <text x="1000" y="161" fill="#c78a2b" font-family="Inter" font-size="9">sitter i ribbornas läge</text>
+    <g font-family="Barlow Semi Condensed" font-size="12" font-weight="700" fill="#2f6f5c">
+      <line x1="179" y1="98" x2="507" y2="98" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/><text x="343" y="90" text-anchor="middle">1 620</text>
+      <line x1="507" y1="98" x2="611" y2="98" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/><text x="559" y="90" text-anchor="middle">509</text>
+      <line x1="611" y1="98" x2="756" y2="98" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/><text x="683" y="90" text-anchor="middle">716</text>
+      <line x1="756" y1="98" x2="872" y2="98" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/><text x="814" y="90" text-anchor="middle">576</text>
+    </g>
+    <text x="140" y="60" fill="#2f6f5c" font-family="Barlow Semi Condensed" font-size="12.5" font-weight="700">TAKRÄCKESFÄSTEN L4H3 — avstånd ur Fiats manual, avsn. 2.40</text>
+    <text x="140" y="75" fill="#68727c" font-family="Inter" font-size="10">Första fästet sitter 1 393 mm bakom framhjulets centrum. Fästena visar INTE var alla ribbor sitter.</text>
 
     <!-- airflow arrow -->
     <path d="M893 420 Q700 445 489 360" fill="none" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#tA)"/>
@@ -597,12 +607,25 @@
     <line x1="115" y1="120" x2="115" y2="168" stroke="#5f7a8a" stroke-width="1" marker-start="url(#tB)" marker-end="url(#tA)"/>
     <text x="104" y="148" fill="#a5620b" font-family="Barlow Semi Condensed" font-size="10.5" text-anchor="end">≈235</text>
 
-    <text x="552" y="622" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" letter-spacing=".5">Kapning av strukturribbor är INTE tillåten (avsn. 2.45) — luckorna centreras i zonerna</text>
+    <text x="552" y="622" fill="#8e241c" font-family="Barlow Semi Condensed" font-size="12" text-anchor="middle" letter-spacing=".5">Kapning av strukturribbor är INTE tillåten (avsn. 2.45) — luckornas lägen låses först när ribborna är mätta</text>
   </svg>
 </div>
 
+<div class="note warn">
+  <b>Rättat i Rev D: takfästena räcker inte för att hitta ribborna.</b> Rev C utgick från att ribborna sitter vid takräckesfästena. Fiats egen ritning i avsnitt 2.45 visar en strukturribba strax bakom den plana takzonen, alltså en bit bakom det första fästet. Mellan första och andra fästet är det 1 620 mm, och där kan det alltså finnas ribbor som inte syns utifrån. <b>Ribborna och zonerna i ritningen är gissade</b> (<span class="est">ARBETSVÄRDE</span>). Såga inget i taket förrän varje ribba är mätt inifrån.
+</div>
+
 <table>
-  <tr><th>Zon</th><th class="n">Längd</th><th>Innehåll</th><th>Motivering</th></tr>
+  <tr><th>Takräckesfäste, L4H3</th><th class="n">Från föregående</th><th class="n">Från framhjulets centrum</th><th>Status</th></tr>
+  <tr><td>1</td><td class="n">—</td><td class="n">1 392,8</td><td class="ok">MANUAL 2.40</td></tr>
+  <tr><td>2</td><td class="n">1 619,7</td><td class="n">3 012,5</td><td class="ok">MANUAL 2.40</td></tr>
+  <tr><td>3</td><td class="n">509,0</td><td class="n">3 521,5</td><td class="ok">MANUAL 2.40</td></tr>
+  <tr><td>4</td><td class="n">716,0</td><td class="n">4 237,5</td><td class="ok">MANUAL 2.40</td></tr>
+  <tr><td>5</td><td class="n">576,0</td><td class="n">4 813,5</td><td class="ok">MANUAL 2.40</td></tr>
+</table>
+
+<table>
+  <tr><th>Zon <span class="est">ARBETSVÄRDE</span></th><th class="n">Längd</th><th>Innehåll</th><th>Motivering</th></tr>
   <tr><td>Zon 1 (front)</td><td class="n">≈1 150</td><td><b>Solpanel ≈250–300 W</b></td><td>Fri yta över lounge/arbetsplats — ingen lucka behövs där</td></tr>
   <tr class="hl"><td>Zon 2</td><td class="n">≈1 150</td><td><b>MaxxFan Deluxe</b></td><td>Över köket: matos och fukt ut där de uppstår. Termostaten sitter där hunden är på dagen.</td></tr>
   <tr><td>Zon 3</td><td class="n">≈1 000</td><td><b>Solpanel ≈200–250 W</b></td><td>Över våtrum/övergång — våtrummet har egen frånluftsfläkt</td></tr>
@@ -622,7 +645,7 @@
 </div>
 
 <div class="note good">
-  <b>Hitta ribborna utan att riva innertaket:</b> de sitter i samma lägen som takräckesfästena, som är synliga utifrån. Mät mellan fästena så har du hela takstrukturen kartlagd. Ribborna antas här ligga i linje med sidostolparna — normalt, eftersom stolpe och takbåge bildar en ringram — men verifiera när du mäter.
+  <b>Så hittar du ribborna:</b> mät inifrån, där taket är bar plåt i ett tomt skåp. Markera varje ribba med tejp och mät från B-stolpen bakåt, centrum till centrum. Använd takräckesfästena som kontroll, eftersom deras avstånd är kända ur manualen: stämmer de mot 1 620 / 509 / 716 / 576 mm vet du att du mäter rätt. Anta inte att ribborna ligger i linje med sidostolparna.
 </div>
 
 <h2 class="sec"><span class="n">5</span>Golvet — tvärbalkar och förankring</h2>
@@ -750,17 +773,17 @@
   <tr><td>6</td><td>Fack framför skjutdörren</td><td>B-stolpe → dörröppningens framkant</td><td class="n"><span class="fill"></span> mm</td></tr>
   <tr><td>7</td><td>Fack bakom skjutdörren</td><td>Dörröppningens bakkant → D-stolpe</td><td class="n"><span class="fill"></span> mm</td></tr>
   <tr><td>8</td><td>Styrskenans utsträckning</td><td>Öppna dörren helt — hur långt bakåt når den?</td><td class="n"><span class="fill"></span> mm</td></tr>
-  <tr><td>9</td><td>Takribbornas delning</td><td>Mät mellan takräckesfästena utifrån</td><td class="n"><span class="fill"></span> mm</td></tr>
+  <tr><td>9</td><td>Takribbornas delning</td><td>Mät varje ribba inifrån, från B-stolpen bakåt. Takräckesfästena är bara kontrollmått</td><td class="n"><span class="fill"></span> mm</td></tr>
   <tr><td>10</td><td>Golvets tvärbalkar</td><td>Känn efter under golvplåten, eller mät under bilen</td><td class="n"><span class="fill"></span> mm</td></tr>
   <tr><td>11</td><td>Hjulhusets plåtmått</td><td>Bredd, djup och höjd över durk — båda sidor</td><td class="n"><span class="fill"></span> mm</td></tr>
   <tr><td>12</td><td>Invändig bredd</td><td>Mellan plåtarna vid midjelinjen, mitt i bilen</td><td class="n"><span class="fill"></span> mm</td></tr>
 </table>
 
 <div class="note good">
-  <b>Praktiskt tips för mätningen:</b> ta med maskeringstejp och en tuschpenna. Markera varje stolpe och ribba på plåten medan du mäter — då har du kartan kvar när du börjar isolera, och du slipper leta igen. Fotografera varje vägg med tejpmarkeringarna synliga; de bilderna blir underlaget vi ritar den slutliga versionen efter. <b>Punkt 9 är den smartaste:</b> ribborna sitter i samma läge som takräckesfästena, så du kan kartlägga hela taket utifrån utan att röra innertaket.
+  <b>Praktiskt tips för mätningen:</b> ta med maskeringstejp och en tuschpenna. Markera varje stolpe och ribba på plåten medan du mäter — då har du kartan kvar när du börjar isolera, och du slipper leta igen. Fotografera varje vägg med tejpmarkeringarna synliga; de bilderna blir underlaget vi ritar den slutliga versionen efter. <b>Punkt 9 avgör takluckorna:</b> mät varje ribba inifrån. Takräckesfästena visar inte alla ribbor.
 </div>
 
-<div class="foot">Rev C · 7 augusti 2026. Sammanslagning av Rev A (vänster/höger sida, regler) och Rev B (höjder, tak, golv). Höjder märkta ARBETSVÄRDE är rimliga uppskattningar för planering, inte manualdata — ersätt med egna mätningar innan kapning. Tak- och golvritningarna i Fiats manual saknar utsatta mått och är märkta "strictly for information only".</div>
+<div class="foot">Rev D · 29 december 2026. Takräckesfästena för L4H3 inlagda ur manualens avsnitt 2.40. Antagandet att ribborna sitter vid fästena är borttaget, och ribblägena är märkta som gissade.<br>Rev C · 7 augusti 2026. Sammanslagning av Rev A (vänster/höger sida, regler) och Rev B (höjder, tak, golv). Höjder märkta ARBETSVÄRDE är rimliga uppskattningar för planering, inte manualdata — ersätt med egna mätningar innan kapning. Tak- och golvritningarna i Fiats manual saknar utsatta mått och är märkta "strictly for information only".</div>
 </div>
 </body>
 </html>

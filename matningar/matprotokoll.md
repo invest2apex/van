@@ -39,10 +39,10 @@ Fyll i kolumnen **Uppmätt** och commita — då uppdaterar vi ritningarna efter
 
 | # | Mät | Hur | Arbetsvärde | Uppmätt |
 |---|---|---|---|---|
-| 9 | Takribbornas delning | Mät mellan takräckesfästena **utifrån** — de sitter i ribbornas läge | ≈1 150 / 1 150 / 1 000 / 770 mm | |
+| 9 | Takribbornas delning | Mät varje ribba **inifrån**, från B-stolpen bakåt, centrum till centrum | ≈1 150 / 1 150 / 1 000 / 770 mm | |
 | 10 | Golvets tvärbalkar | Känn efter under golvplåten, eller mät under bilen | — | |
 
-> **Punkt 9 är den smartaste mätningen.** Ribborna sitter i samma läge som takräckesfästena, så du kartlägger hela taket utifrån utan att röra innertaket.
+> **Punkt 9 avgör takluckorna.** Takräckesfästena visar inte alla ribbor, så mät inifrån. Använd fästena som kontroll: enligt manualen sitter de med 1 620 / 509 / 716 / 576 mm mellanrum på L4H3.
 
 ---
 
@@ -64,6 +64,6 @@ När värdena är ifyllda ska följande uppdateras:
 - [ ] `docs/struktur/strukturkarta.html` — alla ARBETSVÄRDE ersätts med uppmätta
 - [ ] Flarens genomförbarhet avgörs (punkt 4 + 5)
 - [ ] Takluckornas placering låses mot ribbdelningen (punkt 9)
-- [ ] Planlösning ritas om med korrekt dörrsida och verkliga fackmått
-- [ ] Garageplan och elcentral ritas om mot verkligt hjulhusmått (punkt 11)
+- [ ] `docs/planlosning/planlosning.html` — planvy, garage och elvägg ritas om med uppmätta mått
+- [ ] Elplattans och batteriets plats kontrolleras mot verkligt hjulhusmått (punkt 11)
 - [ ] Viktbudgeten stäms av mot registreringsbeviset (tjänstevikt)
